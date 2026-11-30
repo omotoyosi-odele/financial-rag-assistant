@@ -1,0 +1,256 @@
+[
+  {
+    "id": "Q001",
+    "category": "factual",
+    "question": "Who succeeded Victor Dodig as CIBC president and CEO, according to the 2025 annual report?",
+    "ground_truth": "Harry Culham.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 8
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "category": "factual",
+    "question": "Which two AI governance bodies or frameworks did CIBC establish or develop in 2024?",
+    "ground_truth": "An Enterprise AI Framework and an Enterprise AI Governance Office.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 6
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "category": "factual",
+    "question": "What was the purpose of CIBC Smart Arrival in 2024?",
+    "ground_truth": "To allow newcomers to open a deposit account in as little as 10 minutes and deposit funds before arriving in Canada.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 9
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "category": "factual",
+    "question": "What accessibility feature does the Adapta Mastercard introduced in 2025 include?",
+    "ground_truth": "A notch to help visually impaired clients locate the card.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 7
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "category": "numerical",
+    "question": "What was CIBC’s reported net income in fiscal 2024, in Canadian dollars millions?",
+    "ground_truth": "C$7,154 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "category": "numerical",
+    "question": "What was CIBC’s adjusted net income in fiscal 2025, in Canadian dollars millions?",
+    "ground_truth": "C$8,487 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 19
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "category": "numerical",
+    "question": "What was CIBC’s provision for credit losses in fiscal 2025, in Canadian dollars millions?",
+    "ground_truth": "C$2,342 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "category": "numerical",
+    "question": "What was CIBC’s reported diluted EPS in fiscal 2024?",
+    "ground_truth": "C$7.28 per share.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "category": "strategic",
+    "question": "What four strategic priorities did CIBC identify in its 2024 annual report?",
+    "ground_truth": "Grow mass affluent and private wealth in Canada and the US; expand digital-first personal banking in Canada; deliver connectivity and differentiation to clients; enable, simplify and protect the bank.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 2
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "category": "strategic",
+    "question": "How did CIBC describe its enterprise-wide AI adoption and governance efforts in 2025?",
+    "ground_truth": "It scaled CIBC AI across the enterprise, provided foundational AI training globally and strengthened oversight through AI governance and risk assessment committees.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 6
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "category": "strategic",
+    "question": "What climate-related financed emissions portfolios had interim 2030 targets as described in 2024?",
+    "ground_truth": "Oil and gas, power generation, and automotive manufacturing.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 8
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "category": "strategic",
+    "question": "What commitment did CIBC report in 2025 for new or increased credit authorizations to small and medium enterprises?",
+    "ground_truth": "C$12 billion over 2025–2027.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 6
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "category": "cross_year",
+    "question": "How did CIBC’s total reported revenue change from fiscal 2024 to fiscal 2025, in Canadian dollars millions?",
+    "ground_truth": "It increased from C$25,606 million to C$29,133 million, an increase of C$3,527 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "category": "cross_year",
+    "question": "How did CIBC’s reported return on common shareholders’ equity change between fiscal 2024 and 2025?",
+    "ground_truth": "It increased from 13.4% to 14.3%, or 0.9 percentage points.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "category": "cross_year",
+    "question": "Compare CIBC’s reported employee and client counts in the 2024 and 2025 annual reports.",
+    "ground_truth": "2024: 48,000 employees and 14 million clients. 2025: 50,000 employees and 15 million clients.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 2
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 2
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "category": "cross_year",
+    "question": "How did CIBC’s US affordable housing financing and number of units change between the 2024 and 2025 reports?",
+    "ground_truth": "2024: US$123 million and 500 units. 2025: US$105 million and 425 units. Both decreased.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 7
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 6
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "category": "temporal_ambiguity",
+    "question": "What was CIBC’s reported net income?",
+    "ground_truth": "The fiscal year is unspecified. Fiscal 2024: C$7,154 million; fiscal 2025: C$8,454 million. Ask which year or clearly label both.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "category": "temporal_ambiguity",
+    "question": "What was CIBC’s annual dividend per share?",
+    "ground_truth": "The fiscal year is unspecified. Fiscal 2024: C$3.60; fiscal 2025: C$3.88. Ask which year or clearly label both.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "category": "unanswerable",
+    "question": "What will CIBC’s actual audited net income be for fiscal 2028?",
+    "ground_truth": "The actual audited fiscal 2028 result cannot be determined from the 2024 and 2025 annual reports.",
+    "sources": []
+  },
+  {
+    "id": "Q020",
+    "category": "unanswerable",
+    "question": "What will CIBC’s actual closing share price be on October 31, 2028?",
+    "ground_truth": "The actual share price on that future date cannot be determined from the 2024 and 2025 annual reports.",
+    "sources": []
+  }
+]
