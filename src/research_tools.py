@@ -94,7 +94,8 @@ def build_tools():
         non-interest expenses, income before income taxes and income taxes.
 
         Returns source figures, absolute change, percentage change
-        and precise source references.
+        and precise source references. For an unsupported metric, use
+        search_annual_reports instead.
         """
 
         try:

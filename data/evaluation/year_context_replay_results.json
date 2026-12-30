@@ -1,0 +1,137 @@
+{
+  "method": "Offline replay of saved targeted answers and evidence; replicated in the local Python 3.10 application environment.",
+  "records": [
+    {
+      "id": "Q004",
+      "question": "What accessibility feature does the Adapta Mastercard introduced in 2025 include?",
+      "reference_answer": "A notch to help visually impaired clients locate the card.",
+      "original_status": "abstained",
+      "replay_status": "rejected",
+      "replay_answer": null,
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "unsupported_numbers:2025",
+          "replay_answer": null
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "unsupported_numbers:2025",
+          "replay_answer": null
+        }
+      ]
+    },
+    {
+      "id": "Q005",
+      "question": "What was CIBC’s reported net income in fiscal 2024, in Canadian dollars millions?",
+      "reference_answer": "C$7,154 million.",
+      "original_status": "abstained",
+      "replay_status": "accepted",
+      "replay_answer": "CIBC’s reported net income in fiscal 2024 was $7,154 million in Canadian dollars.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22]",
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "quote_not_found:5",
+          "replay_reason": "quote_not_found:5",
+          "replay_answer": null
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "unsupported_numbers:2024",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s reported net income in fiscal 2024 was $7,154 million in Canadian dollars.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22]"
+        }
+      ]
+    },
+    {
+      "id": "Q006",
+      "question": "What was CIBC’s adjusted net income in fiscal 2025, in Canadian dollars millions?",
+      "reference_answer": "C$8,487 million.",
+      "original_status": "abstained",
+      "replay_status": "accepted",
+      "replay_answer": "CIBC’s adjusted net income in fiscal 2025 was **$8,487 million** in Canadian dollars.\n\nSources: [cibc-annualreport-25.pdf, PDF page 19] [cibc-annualreport-25.pdf, PDF page 195]",
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s adjusted net income in fiscal 2025 was **$8,487 million** in Canadian dollars.\n\nSources: [cibc-annualreport-25.pdf, PDF page 19] [cibc-annualreport-25.pdf, PDF page 195]"
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s adjusted net income in fiscal 2025 was $8,487 million.\n\nSources: [cibc-annualreport-25.pdf, PDF page 19] [cibc-annualreport-25.pdf, PDF page 195]"
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "question": "What was CIBC’s provision for credit losses in fiscal 2025, in Canadian dollars millions?",
+      "reference_answer": "C$2,342 million.",
+      "original_status": "abstained",
+      "replay_status": "accepted",
+      "replay_answer": "CIBC’s provision for credit losses in fiscal 2025 was **$2,342 million**.\n\nSources: [cibc-annualreport-25.pdf, PDF page 21]",
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s provision for credit losses in fiscal 2025 was **$2,342 million**.\n\nSources: [cibc-annualreport-25.pdf, PDF page 21]"
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "unsupported_numbers:2025",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s provision for credit losses in fiscal 2025 was $2,342 million.\n\nSources: [cibc-annualreport-25.pdf, PDF page 21]"
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "question": "What was CIBC’s reported diluted EPS in fiscal 2024?",
+      "reference_answer": "C$7.28 per share.",
+      "original_status": "abstained",
+      "replay_status": "accepted",
+      "replay_answer": "CIBC’s reported diluted EPS in fiscal 2024 was **$7.28**.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22] [cibc-annualreport-24.pdf, PDF page 31]",
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "unsupported_numbers:2024",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s reported diluted EPS in fiscal 2024 was **$7.28**.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22] [cibc-annualreport-24.pdf, PDF page 31]"
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "unsupported_numbers:2024",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s reported diluted EPS for fiscal 2024 was $7.28.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22]"
+        }
+      ]
+    },
+    {
+      "id": "Q014",
+      "question": "How did CIBC’s reported return on common shareholders’ equity change between fiscal 2024 and 2025?",
+      "reference_answer": "It increased from 13.4% to 14.3%, or 0.9 percentage points.",
+      "original_status": "completed",
+      "replay_status": "accepted",
+      "replay_answer": "CIBC’s reported return on common shareholders’ equity was 13.4% in fiscal 2024 and 14.3% in fiscal 2025.\n\nSources: [cibc-annualreport-25.pdf, PDF page 16] [cibc-annualreport-25.pdf, PDF page 196]",
+      "attempts": [
+        {
+          "stage": "initial_selection",
+          "previous_reason": "quote_not_found:3",
+          "replay_reason": "quote_not_found:3",
+          "replay_answer": null
+        },
+        {
+          "stage": "bounded_repair",
+          "previous_reason": "accepted",
+          "replay_reason": "accepted",
+          "replay_answer": "CIBC’s reported return on common shareholders’ equity was 13.4% in fiscal 2024 and 14.3% in fiscal 2025.\n\nSources: [cibc-annualreport-25.pdf, PDF page 16] [cibc-annualreport-25.pdf, PDF page 196]"
+        }
+      ]
+    }
+  ]
+}

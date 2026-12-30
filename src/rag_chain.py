@@ -1,70 +1,86 @@
-import os
+"""Single-pass reranked RAG, also used as the controlled comparison baseline."""
+
+from pathlib import Path
+from flashrank import Ranker, RerankRequest
 from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.chat_models import ChatOllama
-# from langchain_core.retrievers import ContextualCompressionRetriever
-# from langchain_community.document_compressors.flashrank import FlashrankRerank
-# from langchain_core.prompts import PromptTemplate
-# from langchain_core.runnables import RunnablePassthrough
-# from langchain_core.output_parsers import StrOutputParser
-
-# 1. Standard Logic Flows (The Retriever itself)
-from langchain.retrievers import ContextualCompressionRetriever
-
-# 2. Third-Party Integrations (The FlashRank Reranker)
-from langchain_community.document_compressors.flashrank import FlashrankRerank
-
-# 3. The Blueprints (Base classes and LCEL tools)
 from langchain_core.prompts import PromptTemplate
-from langchain_core.runnables import RunnablePassthrough
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
 
-os.environ["CHROMA_USER_AGENT"] = "langchain"
+# Keep the older standalone application runnable in its legacy environment.
+try:
+    from langchain_huggingface import HuggingFaceEmbeddings
+except ImportError:
+    from langchain_community.embeddings import HuggingFaceEmbeddings
+
+try:
+    from langchain_ollama import ChatOllama
+except ImportError:
+    from langchain_community.chat_models import ChatOllama
+
+
 CHROMA_DIR = "data/chroma_db"
 
-def format_docs(docs):
-    return "\n\n".join(doc.page_content for doc in docs)
 
-def get_rag_components():
-    # 1. Standard Setup
-    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-    vector_store = Chroma(persist_directory=CHROMA_DIR, embedding_function=embeddings)
-    
-    # 2. The "Wide Net" Retriever (Get more candidates)
-    base_retriever = vector_store.as_retriever(search_kwargs={"k": 20})
-    
-    # 3. The Advanced Reranker (FlashRank)
-    # This will re-score the 20 chunks and return only the best 5
-    compressor = FlashrankRerank(model="ms-marco-MiniLM-L-12-v2", top_n=5)
-    
-    # 4. Create the Compression Retriever
-    compression_retriever = ContextualCompressionRetriever(
-        base_compressor=compressor, 
-        base_retriever=base_retriever
+def format_docs(docs):
+    return "\n\n".join(
+        f"[{Path(doc.metadata['source']).name}, PDF page {doc.metadata['page'] + 1}]\n"
+        f"{doc.page_content}"
+        for doc in docs
     )
-    
-    # 5. The Rest remains similar
-    llm = ChatOllama(model="llama3.2", temperature=0)
-    
-    template = """You are a strategic AI Assistant analyzing CIBC financial reports.
-    Use the following highly-ranked context to answer the question accurately.
-    Context: {context}
-    Question: {question}
-    Answer:"""
-    
+
+
+def get_rag_components(model_name="llama3.2", chroma_dir=CHROMA_DIR):
+    embeddings = HuggingFaceEmbeddings(
+        model_name="sentence-transformers/all-MiniLM-L6-v2"
+    )
+    vector_store = Chroma(
+        persist_directory=chroma_dir, embedding_function=embeddings
+    )
+    ranker = Ranker(model_name="ms-marco-MiniLM-L-12-v2")
+
+    def retrieve(question):
+        docs = vector_store.similarity_search(question, k=20)
+        if not docs:
+            return []
+        passages = [{"id": i, "text": doc.page_content} for i, doc in enumerate(docs)]
+        ranked = ranker.rerank(RerankRequest(query=question, passages=passages))
+        return [docs[item["id"]] for item in ranked[:5]]
+
+    # Direct FlashRank avoids the version-sensitive compression-retriever
+    # wrapper. The original LCEL interface is retained.
+    retriever = RunnableLambda(retrieve)
+    model_kwargs = {"model": model_name, "temperature": 0}
+    if model_name == "qwen3:8b":
+        model_kwargs.update(num_ctx=8192, reasoning=False)
+    llm = ChatOllama(**model_kwargs)
+
+    template = """You are a financial research assistant analysing CIBC's annual reports.
+Use only the retrieved context for company-specific factual claims.
+Distinguish fiscal years, reported versus adjusted results, and annual versus quarterly figures.
+If a required fiscal year is unspecified, ask which year or clearly label both years.
+If the context is insufficient or the question is outside the reports, abstain.
+Use the source references provided in the context to cite factual answers.
+Do not invent financial values or additional details.
+
+Context:
+{context}
+
+Question: {question}
+Answer:"""
     prompt = PromptTemplate.from_template(template)
-    
-    # The chain now uses the 'compression_retriever'
-    answer_chain = prompt | llm | StrOutputParser()
-    return compression_retriever, answer_chain
+    return retriever, prompt | llm | StrOutputParser()
 
 
 def get_rag_chain():
     retriever, answer_chain = get_rag_components()
-    return ({"context": retriever | format_docs, "question": RunnablePassthrough()} | answer_chain)
+    return (
+        {"context": retriever | format_docs, "question": RunnablePassthrough()}
+        | answer_chain
+    )
+
 
 if __name__ == "__main__":
-    chain = get_rag_chain()
-    # Test with a complex query to see the Reranker in action
-    response = chain.invoke("Explain the leadership transition details for the CEO role in 2025.")
-    print(response)
+    print(get_rag_chain().invoke(
+        "Explain the leadership transition details for the CEO role in 2025."
+    ))

@@ -5,6 +5,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.errors import GraphRecursionError
 
 from src.agent import build_agent
+from src.agent_policy import CLARIFICATION_ANSWER, ABSTENTION
 from src.verification import check_citations
 
 
@@ -23,7 +24,7 @@ st.caption(
 
 @st.cache_resource
 def load_agent():
-    return build_agent()
+    return build_agent(repair_enabled=True)
 
 
 with st.spinner("Loading the research assistant..."):
@@ -58,10 +59,12 @@ def display_message(message):
                     f"Execution time: {message['latency']:.2f} seconds"
                 )
 
-                st.write(
-                    "Valid source references:",
-                    message["citation_check"]
-                )
+                if message["content"] == CLARIFICATION_ANSWER:
+                    st.write("Status: clarification requested")
+                elif message["content"] == ABSTENTION:
+                    st.write("Status: insufficient verified evidence")
+                else:
+                    st.write("Valid source references:", message["citation_check"])
 
                 for call in message["tool_calls"]:
                     st.write(call["name"])
