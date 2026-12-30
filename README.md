@@ -51,10 +51,6 @@ One local smoke-test run on an Apple M4 with 16 GB RAM (Qwen3 8B, Python 3.10.19
 
 The actual run is saved in [agent_smoke_results.json](data/evaluation/agent_smoke_results.json). These four cases demonstrate the comparison, document-research and abstention paths.
 
-A subsequent UI test demonstrates the report-year fallback: a question about 2023 restatements retrieves evidence from the available 2024 report and identifies IFRS 17.
-
-![Document research answer after report-year fallback was introduced](assets/agent-document-research.webp)
-
 ## Run locally
 
 Use Python 3.10 and install [Ollama](https://ollama.com/). Start Ollama before launching the assistant.
