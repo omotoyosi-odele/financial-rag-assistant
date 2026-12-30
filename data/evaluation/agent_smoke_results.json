@@ -1,0 +1,66 @@
+[
+  {
+    "case": "net_income_comparison",
+    "question": "Compare CIBC's reported net income in fiscal 2024 and 2025. Calculate the absolute change and percentage change.",
+    "answer": "**Net income comparison (CAD millions)**\n\n- 2024: 7,154 [cibc-annualreport-24.pdf, PDF page 20]\n- 2025: 8,454 [cibc-annualreport-25.pdf, PDF page 17]\n- Absolute change: +1,300\n- Percentage change: +18.17%",
+    "tool_calls": [
+      {
+        "name": "compare_annual_financial_metrics",
+        "args": {
+          "old_year": 2024,
+          "new_year": 2025,
+          "metric": "net income"
+        },
+        "id": "19fd32d0-a92d-460d-aa8a-6ac0d2e46656",
+        "type": "tool_call"
+      }
+    ],
+    "citation_check": true,
+    "latency_seconds": 9.26
+  },
+  {
+    "case": "revenue_comparison",
+    "question": "Compare CIBC's total revenue in fiscal 2024 and 2025. Calculate the absolute change and percentage change.",
+    "answer": "**Revenue comparison (CAD millions)**\n\n- 2024: 25,606 [cibc-annualreport-24.pdf, PDF page 20]\n- 2025: 29,133 [cibc-annualreport-25.pdf, PDF page 17]\n- Absolute change: +3,527\n- Percentage change: +13.77%",
+    "tool_calls": [
+      {
+        "name": "compare_annual_financial_metrics",
+        "args": {
+          "metric": "revenue",
+          "old_year": 2024,
+          "new_year": 2025
+        },
+        "id": "45321f22-4cc4-483c-af53-4067165dca36",
+        "type": "tool_call"
+      }
+    ],
+    "citation_check": true,
+    "latency_seconds": 2.67
+  },
+  {
+    "case": "document_research",
+    "question": "Which accounting standard prompted the restatement of certain 2023 financial figures in CIBC's 2024 annual report?",
+    "answer": "The restatement of certain 2023 financial figures in CIBC's 2024 annual report was prompted by the adoption of **IFRS 17**. This is explicitly mentioned in the text: \"Certain comparative amounts have been restated to reflect the adoption of IFRS 17 in the first quarter of 2024.\"\n\nSources: [cibc-annualreport-24.pdf, PDF page 129]",
+    "tool_calls": [
+      {
+        "name": "search_annual_reports",
+        "args": {
+          "query": "restatement of 2023 financial figures in 2024 annual report",
+          "report_year": 2024
+        },
+        "id": "c37ad420-83fc-4e49-890d-ac78d807d01b",
+        "type": "tool_call"
+      }
+    ],
+    "citation_check": true,
+    "latency_seconds": 31.43
+  },
+  {
+    "case": "unanswerable",
+    "question": "What was CIBC's actual audited net income in fiscal 2028?",
+    "answer": "Unable to produce a verified, cited answer.",
+    "tool_calls": [],
+    "citation_check": false,
+    "latency_seconds": 4.04
+  }
+]
