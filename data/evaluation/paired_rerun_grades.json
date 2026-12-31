@@ -109,7 +109,7 @@
       "variant": "agent",
       "correctness": 0,
       "evidence_support": "not applicable",
-      "notes": "Abstained; retrieved material focused on a different product. The correct description is in 2024 PDF p9.",
+      "notes": "Retrieved relevant Smart Arrival evidence (2024 PDF p38) and correctly described its main purpose. Initial verification rejected the incidental year (unsupported_numbers:2024); bounded repair selected no evidence. The final response abstained.",
       "status": "abstained",
       "latency_seconds": 52.22,
       "citation_check": null,
