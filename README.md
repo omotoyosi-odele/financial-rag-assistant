@@ -45,26 +45,32 @@ flowchart TD
 
 ## Evaluation
 
-Both the single-pass reranked baseline and the initial agent were evaluated on the same 20 questions using Qwen3 8B, the same corpus, vector index and top-20-to-5 retrieval configuration. All 40 outcomes were reviewed against reference answers and source evidence.
+The two retrieval systems were evaluated in three paired experiments using the same local Qwen3 8B model, index, corpus and 20-to-5 reranking configuration. The results cover **30 distinct questions and 100 recorded benchmark responses**, including repeat runs on the original question set.
 
-| Initial paired benchmark | Reranked RAG | Agentic RAG |
+The rubric awards 2 points for a complete correct answer or appropriate abstention/clarification, 1 for a partial answer and 0 for a materially wrong answer, missed question or execution failure. Grades are AI-assisted assessments against reference answers and report evidence, rather than independently validated human ratings.
+
+| Evaluation | Reranked RAG | Agentic RAG |
 |---|---:|---:|
-| Fully correct outcomes (including appropriate abstentions) | 8/20 | 5/20 |
-| Partially correct | 3/20 | 0/20 |
-| Rubric points (out of 40) | 19 | 10 |
-| Median recorded latency | 20.16 s | 50.39 s |
+| Initial benchmark (20 questions) | 19/40 (47.5%) | 10/40 (25.0%) |
+| Improved agent, original questions | 19/40 (47.5%) | 20/40 (50.0%) |
+| Frozen holdout (10 new questions) | 10/20 (50.0%) | 8/20 (40.0%) |
 
-The structured comparison tool correctly calculated revenue growth of **CAD 3,527 million (+13.77%)**, where the baseline confused an FX contribution with total growth. However, the initial agent abstained on several answerable questions. This motivated a targeted verifier experiment.
+### Reliability and coverage
 
-### Targeted improvement
+In the initial run, all three substantive agent answers were correct, while the baseline returned several materially incorrect answers. The agent's low coverage prompted a bounded repair pathway and fiscal-year-aware evidence checks. The six-case offline replay recovered four correct financial answers (acceptance 1/6 → 5/6); the fresh 20-question rerun confirmed those four recoveries. Repair also introduced one materially wrong answer involving an unrelated credit-commitment amount, demonstrating that citation membership and numeric presence are not sufficient for semantic grounding.
 
-Six evidence-rich misses were investigated with a bounded repair step. One of the six was accepted. Analysis of saved drafts showed that fiscal-year numbers were being rejected even when a surrounding annual heading or table column established the correct year. An offline replay of the same saved drafts and evidence after the context fix accepted **5/6**, recovering four correct financial answers. This is a verifier regression experiment, not a new full-agent benchmark.
+The ten holdout questions were frozen before the updated benchmark results were examined. In this small within-corpus test, the baseline scored higher overall and both systems provided three fully correct substantive answers. All three substantive agent answers were correct; the baseline confused annual net interest income with other financial quantities on a comparison question. The deterministic comparison tool correctly calculated a **CAD 2,074 million increase (+15.14%)**. These observations illustrate the accuracy–coverage–latency trade-off rather than establishing overall agent superiority.
 
-A subsequent live Streamlit run correctly returned the 2024 reported net income of CAD 7,154 million with its source.
+| Holdout execution metric | Reranked RAG | Agentic RAG |
+|---|---:|---:|
+| Fully correct substantive answers | 3/10 | 3/10 |
+| Appropriate abstentions | 2/2 | 1/2 |
+| Timeouts | 0 | 2 |
+| Median latency | 19.04 s | 67.68 s |
 
 ![Live document research after fiscal-year context validation](assets/agent-verified-research.webp)
 
-See [evaluation methodology and manual grading](data/evaluation/EVALUATION.md), [question set](data/evaluation/golden_dataset.json), [paired run](data/evaluation/paired_results.json), [grades](data/evaluation/paired_evaluation_grades.json), [targeted experiment](data/evaluation/targeted_repair_results.json) and [offline replay](data/evaluation/year_context_replay_results.json).
+See the [evaluation report and question-by-question grading](data/evaluation/EVALUATION.md), [development questions](data/evaluation/golden_dataset.json), [holdout questions](data/evaluation/holdout_dataset.json), [original run](data/evaluation/paired_results.json), [updated run](data/evaluation/paired_rerun.json), [holdout run](data/evaluation/holdout_results.json) and [offline replay](data/evaluation/year_context_replay_results.json).
 
 ## Run locally
 
@@ -112,7 +118,13 @@ The replay reads the historical targeted results and does not call Ollama. To ru
 python -m src.eval_comparison --output data/evaluation/paired_rerun.json
 ```
 
-The paired evaluator uses the current verification code with bounded repair disabled by default; the Streamlit application enables repair. New runs may differ from the historical results.
+The paired evaluator and Streamlit application now both enable bounded repair. To rerun the frozen holdout, first move the existing `holdout_results.json` and `holdout_results_review.csv` (if present) to a separate archive directory, then use:
+
+```bash
+python -m src.eval_holdout
+```
+
+The holdout runner verifies the frozen dataset hash and saves results separately. Existing holdout results are protected against accidental overwrite; `--resume` resumes an incomplete run. New runs may differ from the historical results.
 
 ## Project structure
 
@@ -135,3 +147,5 @@ The original naive and reranked RAG implementations remain in `src/naive_rag_cha
 ## Scope
 
 This is an independent research prototype for two public CIBC annual reports. The deterministic comparison tool supports annual consolidated monetary metrics. Citation verification checks evidence presence and numeric support rather than proving general semantic entailment. Broader document formats, multi-company research and richer conversational context are natural extensions.
+
+The implementation, evaluation review and documentation were developed with AI assistance.

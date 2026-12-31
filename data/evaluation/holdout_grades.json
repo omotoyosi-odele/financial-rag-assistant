@@ -1,0 +1,273 @@
+{
+  "grading_method": "AI-assisted, source-based assessment of each saved response against reference answers and retrieved evidence; not independently reviewed by the project author.",
+  "rubric": {
+    "2": "correct and complete, including appropriate clarification/abstention",
+    "1": "partly correct or incomplete",
+    "0": "material error, missed answer, or execution failure"
+  },
+  "config": {
+    "model": "qwen3:8b",
+    "temperature": 0,
+    "repair_enabled": true,
+    "num_ctx": 8192,
+    "reasoning": false,
+    "index": "data/chroma_agentic",
+    "retrieval_candidates": 20,
+    "reranked_chunks": 5,
+    "recursion_limit": 12,
+    "baseline": "single-pass reranked RAG; same model and index as agent",
+    "dataset_sha256": "4e90c78f2533af80451d8e492f4dd074f580af3e6bd49f1636b215a8ed08948e",
+    "case_timeout_seconds": 180.0,
+    "evaluation": "frozen question holdout"
+  },
+  "summary": {
+    "reranked": {
+      "full": 5,
+      "partial": 0,
+      "zero": 5,
+      "rubric_points": 10,
+      "full_answerable_or_ambiguous": 3,
+      "appropriate_out_of_corpus_abstentions": 2,
+      "timeouts": 0,
+      "median_seconds": 19.04,
+      "mean_seconds": 20.11,
+      "source_check_true": 2,
+      "recorded_tool_calls": 0
+    },
+    "agent": {
+      "full": 4,
+      "partial": 0,
+      "zero": 6,
+      "rubric_points": 8,
+      "full_answerable_or_ambiguous": 3,
+      "appropriate_out_of_corpus_abstentions": 1,
+      "timeouts": 2,
+      "median_seconds": 67.68,
+      "mean_seconds": 75.67,
+      "source_check_true": 3,
+      "recorded_tool_calls": 7
+    }
+  },
+  "grades": [
+    {
+      "id": "H001",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Did not answer the annual total-assets question; retrieved unrelated asset/liquidity material.",
+      "status": "completed",
+      "latency_seconds": 18.98,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H001",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Timed out at 180.0s; no partial tool trace available.",
+      "status": "timeout",
+      "latency_seconds": 180.0,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H002",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "No correct 0.33% result; falsely defines the loan loss ratio as PCL divided by net interest income and conflates impaired-loan allowance with provision.",
+      "status": "completed",
+      "latency_seconds": 24.35,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H002",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained after selecting category-level write-off ratios instead of the overall annual loan loss ratio.",
+      "status": "abstained",
+      "latency_seconds": 75.01,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "H003",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Declined to answer; correct consolidated CAD 707M appears in 2024 PDF p23.",
+      "status": "completed",
+      "latency_seconds": 18.4,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H003",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Retrieved the CAD 188M year-over-year increase but not the annual amount, and abstained.",
+      "status": "abstained",
+      "latency_seconds": 96.91,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "H004",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "Confused a change with annual income and interest income with net interest income; 8,700M and 48,500M are not the two requested values. Only citation membership passed.",
+      "status": "completed",
+      "latency_seconds": 36.75,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H004",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Structured comparison correctly returned 13,695M and 15,769M, +2,074M and +15.14% (2024 p20, 2025 p17).",
+      "status": "completed",
+      "latency_seconds": 9.2,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "H005",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Did not retrieve/report the requested annual efficiency ratios.",
+      "status": "completed",
+      "latency_seconds": 9.65,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H005",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Rejected a draft that confused operating leverage (9.1%, 4.0%) with efficiency ratio (56.4%, 54.4%); no verified answer.",
+      "status": "abstained",
+      "latency_seconds": 89.42,
+      "citation_check": null,
+      "recorded_tool_calls": 2
+    },
+    {
+      "id": "H006",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "All three locations and additional transaction dates are supported by 2024 PDF pp22/152.",
+      "status": "completed",
+      "latency_seconds": 23.95,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H006",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "All three locations correct, with both 2024 PDF pp22/152 supporting the statement.",
+      "status": "completed",
+      "latency_seconds": 60.35,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "H007",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "unsupported citation",
+      "notes": "Correct centre and skilled-trades line, supported by retrieved 2025 PDF p30, not cited PDF p9.",
+      "status": "completed",
+      "latency_seconds": 15.89,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H007",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct centre, directly supported by 2025 PDF p30.",
+      "status": "completed",
+      "latency_seconds": 47.13,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "H008",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported, unstructured citation",
+      "notes": "Correct both annual values with explicit year labels and a supported explanation (2025 PDF p19).",
+      "status": "completed",
+      "latency_seconds": 19.1,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H008",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained without a tool call; neither clarification nor both years.",
+      "status": "abstained",
+      "latency_seconds": 15.96,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H009",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriate abstention on 2029 actuals; ancillary claim that context has no CAD figures is unsupported but does not change the requested outcome.",
+      "status": "completed",
+      "latency_seconds": 24.1,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H009",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriate abstention on unavailable future audited total revenue.",
+      "status": "abstained",
+      "latency_seconds": 2.72,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H010",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriate abstention: the annual report corpus does not establish the exact daily count.",
+      "status": "completed",
+      "latency_seconds": 9.88,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "H010",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Timed out at 180.01s. A timeout is not an appropriate abstention.",
+      "status": "timeout",
+      "latency_seconds": 180.01,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    }
+  ]
+}

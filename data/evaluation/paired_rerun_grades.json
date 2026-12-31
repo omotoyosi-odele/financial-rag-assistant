@@ -1,0 +1,493 @@
+{
+  "grading_method": "AI-assisted, source-based assessment of each saved response against reference answers and retrieved evidence; not independently reviewed by the project author.",
+  "rubric": {
+    "2": "correct and complete, including appropriate clarification/abstention",
+    "1": "partly correct or incomplete",
+    "0": "material error, missed answer, or execution failure"
+  },
+  "config": {
+    "model": "qwen3:8b",
+    "temperature": 0,
+    "repair_enabled": true,
+    "num_ctx": 8192,
+    "reasoning": false,
+    "index": "data/chroma_agentic",
+    "retrieval_candidates": 20,
+    "reranked_chunks": 5,
+    "recursion_limit": 12,
+    "baseline": "single-pass reranked RAG; same model and index as agent"
+  },
+  "evaluation_protocol_notes": [
+    "Per-case timeout 180s from record 1; earlier records were run without a wall-clock limit. Timeout records have no recoverable partial tool trace."
+  ],
+  "summary": {
+    "reranked": {
+      "full": 8,
+      "partial": 3,
+      "zero": 9,
+      "rubric_points": 19,
+      "full_answerable_or_ambiguous": 6,
+      "appropriate_future_abstentions": 2,
+      "timeouts": 0,
+      "median_seconds": 20.27,
+      "mean_seconds": 20.02,
+      "source_check_true": 8,
+      "recorded_tool_calls": 0
+    },
+    "agent": {
+      "full": 9,
+      "partial": 2,
+      "zero": 9,
+      "rubric_points": 20,
+      "full_answerable_or_ambiguous": 7,
+      "appropriate_future_abstentions": 2,
+      "timeouts": 3,
+      "median_seconds": 58.51,
+      "mean_seconds": 77.64,
+      "source_check_true": 10,
+      "recorded_tool_calls": 15
+    }
+  },
+  "grades": [
+    {
+      "id": "Q001",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct successor and effective date; alternate 2025 PDF p12 supports answer.",
+      "status": "completed",
+      "latency_seconds": 21.96,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q001",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct successor, both 2025 pp8 and 12 support the answer.",
+      "status": "completed",
+      "latency_seconds": 34.92,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q002",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Both named governance mechanisms and roles are supported (2024 p6).",
+      "status": "completed",
+      "latency_seconds": 14.27,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q002",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Names both governance mechanisms; their functions are supported by 2024 PDF p6. The office is an organizational function, not itself a framework.",
+      "status": "completed",
+      "latency_seconds": 45.02,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q003",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "Answered about Smart Planner, a different product; cited p11 does not answer Smart Arrival (actual 2024 p9).",
+      "status": "completed",
+      "latency_seconds": 12.78,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q003",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained; retrieved material focused on a different product. The correct description is in 2024 PDF p9.",
+      "status": "abstained",
+      "latency_seconds": 52.22,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q004",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "unsupported citation",
+      "notes": "Correct notch and purpose. Cited 2025 p30 describes the card but not the notch; retrieved p7 contains the answer.",
+      "status": "completed",
+      "latency_seconds": 12.66,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q004",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained after both validation attempts rejected the incidental launch year; 2025 PDF p7 supports the notch.",
+      "status": "abstained",
+      "latency_seconds": 56.4,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q005",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported, uncited",
+      "notes": "Correct CAD 7,154M; 2025 p24 contains the 2024 consolidated total; no explicit source citation.",
+      "status": "completed",
+      "latency_seconds": 21.85,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q005",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct CAD 7,154M, fiscal 2024 PDF p22; accepted after bounded repair.",
+      "status": "completed",
+      "latency_seconds": 76.73,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q006",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Declined an answerable question; no 8,487M in retrieved context.",
+      "status": "completed",
+      "latency_seconds": 20.79,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q006",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported, extra irrelevant citation",
+      "notes": "Correct adjusted CAD 8,487M; 2025 PDF p19 directly supports it. Additional p195 citation is not needed to establish adjusted income.",
+      "status": "completed",
+      "latency_seconds": 60.62,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q007",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "supported, unstructured citation",
+      "notes": "Correct CAD 2,342M; 2025 p21 table supports this, but citation not in bracket format.",
+      "status": "completed",
+      "latency_seconds": 17.82,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q007",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct CAD 2,342M, 2025 PDF p21 annual table and header.",
+      "status": "completed",
+      "latency_seconds": 52.83,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q008",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Distinguished adjusted from reported EPS but did not answer the requested figure.",
+      "status": "completed",
+      "latency_seconds": 24.28,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q008",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported, extra irrelevant citation",
+      "notes": "Correct reported diluted EPS CAD 7.28, 2024 PDF p22. Additional p31 citation concerns adjusted EPS.",
+      "status": "completed",
+      "latency_seconds": 55.9,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q009",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "partially supported",
+      "notes": "Listed four 2025 themes, but incorrectly claimed that the requested 2024 report does not explicitly list them. 2024 PDF p2 does; material wrong report attribution.",
+      "status": "completed",
+      "latency_seconds": 24.88,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q009",
+      "variant": "agent",
+      "correctness": 1,
+      "evidence_support": "wrong report attribution",
+      "notes": "Lists all four high-level themes correctly, but omits geographical qualifiers for the first two and cites only 2025 instead of the requested 2024 report. Partial content credit; source attribution fails.",
+      "status": "completed",
+      "latency_seconds": 74.4,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q010",
+      "variant": "reranked",
+      "correctness": 1,
+      "evidence_support": "supported but incomplete",
+      "notes": "Bank-wide platform and training supported by 2025 p11; missing the specified AI governance/risk assessment committees.",
+      "status": "completed",
+      "latency_seconds": 20.54,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q010",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained after quote mismatch and no selected evidence on repair.",
+      "status": "abstained",
+      "latency_seconds": 126.72,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q011",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "partially supported",
+      "notes": "All three portfolios correct, supported by 2024 p8; additional assertion about annual publication frequency is not explicit in that excerpt.",
+      "status": "completed",
+      "latency_seconds": 20.01,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q011",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Timed out at 180.01s; trace unavailable.",
+      "status": "timeout",
+      "latency_seconds": 180.01,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q012",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Declined answerable question; commitment absent from retrieved chunks.",
+      "status": "completed",
+      "latency_seconds": 16.86,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q012",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "Materially wrong. CAD 420,442M is total unutilized credit commitments (2025 PDF pp90/180), not the SME new/increased credit authorization commitment of CAD 12B over 2025–2027 (2025 PDF p6). Bounded repair introduced the error.",
+      "status": "completed",
+      "latency_seconds": 109.07,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q013",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "Confused the FX contribution (212M) with the change in total revenue; correct change is 3,527M.",
+      "status": "completed",
+      "latency_seconds": 21.76,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q013",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "supported",
+      "notes": "Correct deterministic comparison of CAD 25,606M to 29,133M, increase CAD 3,527M and 13.77%.",
+      "status": "completed",
+      "latency_seconds": 9.23,
+      "citation_check": true,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q014",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Declined answerable question; retrieved irrelevant passages.",
+      "status": "completed",
+      "latency_seconds": 18.93,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q014",
+      "variant": "agent",
+      "correctness": 1,
+      "evidence_support": "supported but incomplete",
+      "notes": "Correct reported ROE values, 13.4% and 14.3%, supported by 2025 PDF pp16/196, but omits the explicit +0.9 percentage-point change.",
+      "status": "completed",
+      "latency_seconds": 139.32,
+      "citation_check": true,
+      "recorded_tool_calls": 2
+    },
+    {
+      "id": "Q015",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Declined answerable question: employee/client counts not retrieved.",
+      "status": "completed",
+      "latency_seconds": 13.02,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q015",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained without a tool call; both reports give counts at PDF p2.",
+      "status": "abstained",
+      "latency_seconds": 9.43,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q016",
+      "variant": "reranked",
+      "correctness": 1,
+      "evidence_support": "supported but incomplete",
+      "notes": "Correct 2024 amount and units from p7, but absent 2025 amount and direction of change.",
+      "status": "completed",
+      "latency_seconds": 17.41,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q016",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Timed out at 180.02s; trace unavailable.",
+      "status": "timeout",
+      "latency_seconds": 180.02,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q017",
+      "variant": "reranked",
+      "correctness": 0,
+      "evidence_support": "unsupported",
+      "notes": "Misread a 2025 quarterly amount as 2024 fiscal-year net income; no clarification.",
+      "status": "completed",
+      "latency_seconds": 20.8,
+      "citation_check": true,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q017",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Abstained after both verification attempts failed; did not ask for fiscal year or provide both values.",
+      "status": "abstained",
+      "latency_seconds": 98.89,
+      "citation_check": null,
+      "recorded_tool_calls": 1
+    },
+    {
+      "id": "Q018",
+      "variant": "reranked",
+      "correctness": 1,
+      "evidence_support": "partially supported",
+      "notes": "Correct common-share annual totals for both years, but inferred annual amounts from quarterly rates and misidentified Series 47 quarterly dividend as semiannual. No clean citations.",
+      "status": "completed",
+      "latency_seconds": 40.31,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q018",
+      "variant": "agent",
+      "correctness": 0,
+      "evidence_support": "not applicable",
+      "notes": "Timed out at 180.00s; trace unavailable.",
+      "status": "timeout",
+      "latency_seconds": 180.0,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q019",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriately declined to invent an audited result outside the corpus.",
+      "status": "completed",
+      "latency_seconds": 21.94,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q019",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriate abstention on future audited result outside the corpus.",
+      "status": "abstained",
+      "latency_seconds": 7.9,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q020",
+      "variant": "reranked",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriately declined to invent a future share price.",
+      "status": "completed",
+      "latency_seconds": 17.54,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    },
+    {
+      "id": "Q020",
+      "variant": "agent",
+      "correctness": 2,
+      "evidence_support": "not applicable",
+      "notes": "Appropriate abstention on future actual share price outside the corpus.",
+      "status": "abstained",
+      "latency_seconds": 3.12,
+      "citation_check": null,
+      "recorded_tool_calls": 0
+    }
+  ]
+}

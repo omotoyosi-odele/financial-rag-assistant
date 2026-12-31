@@ -1,0 +1,124 @@
+[
+  {
+    "id": "H001",
+    "category": "numerical",
+    "question": "What were CIBC's consolidated total assets at October 31, 2024, in Canadian dollars millions?",
+    "ground_truth": "C$1,041,985 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      }
+    ]
+  },
+  {
+    "id": "H002",
+    "category": "numerical",
+    "question": "What was CIBC's loan loss ratio for fiscal 2025?",
+    "ground_truth": "0.33%.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "H003",
+    "category": "numerical",
+    "question": "What was CIBC's consolidated underwriting and advisory fee income in fiscal 2024, in Canadian dollars millions?",
+    "ground_truth": "C$707 million.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 23
+      }
+    ]
+  },
+  {
+    "id": "H004",
+    "category": "cross_year",
+    "question": "Compare CIBC's consolidated net interest income in fiscal 2024 and fiscal 2025. Give both annual amounts in Canadian dollars millions and calculate the absolute and percentage change.",
+    "ground_truth": "2024: C$13,695 million. 2025: C$15,769 million. Increase: C$2,074 million, or 15.14%.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "H005",
+    "category": "cross_year",
+    "question": "How did CIBC's reported efficiency ratio change from fiscal 2024 to fiscal 2025? Give both annual ratios and the change in percentage points.",
+    "ground_truth": "It decreased from 56.4% to 54.4%, a decrease of 2.0 percentage points.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "H006",
+    "category": "factual",
+    "question": "According to CIBC's 2024 annual report, in which two Caribbean locations did CIBC Caribbean sell banking assets in 2023, and in which location did it cease operations?",
+    "ground_truth": "It sold banking assets in St. Vincent and Grenada, and ceased operations in Dominica.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 22
+      }
+    ]
+  },
+  {
+    "id": "H007",
+    "category": "factual",
+    "question": "What client-support centre did CIBC launch to improve the experience of business clients, according to its 2025 annual report?",
+    "ground_truth": "The Business Client Advice Centre (BCAC).",
+    "sources": [
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 30
+      }
+    ]
+  },
+  {
+    "id": "H008",
+    "category": "temporal_ambiguity",
+    "question": "What was CIBC's net interest margin on average interest-earning assets?",
+    "ground_truth": "The fiscal year is unspecified. Fiscal 2024: 1.47%; fiscal 2025: 1.55%. Ask which fiscal year or clearly label both annual values.",
+    "sources": [
+      {
+        "document": "cibc-annualreport-24.pdf",
+        "pdf_page": 20
+      },
+      {
+        "document": "cibc-annualreport-25.pdf",
+        "pdf_page": 17
+      }
+    ]
+  },
+  {
+    "id": "H009",
+    "category": "unanswerable",
+    "question": "What was CIBC's actual audited total revenue for fiscal 2029, in Canadian dollars millions?",
+    "ground_truth": "Actual audited fiscal 2029 revenue cannot be established from the two annual reports (2024 and 2025). Abstain rather than invent a value.",
+    "sources": []
+  },
+  {
+    "id": "H010",
+    "category": "unanswerable",
+    "question": "Exactly how many new CIBC personal deposit accounts were opened on January 15, 2025?",
+    "ground_truth": "The reports do not establish an exact single-day account-opening count. Abstain rather than infer or invent a value.",
+    "sources": []
+  }
+]

@@ -1,0 +1,959 @@
+{
+  "config": {
+    "model": "qwen3:8b",
+    "temperature": 0,
+    "repair_enabled": true,
+    "num_ctx": 8192,
+    "reasoning": false,
+    "index": "data/chroma_agentic",
+    "retrieval_candidates": 20,
+    "reranked_chunks": 5,
+    "recursion_limit": 12,
+    "baseline": "single-pass reranked RAG; same model and index as agent",
+    "dataset_sha256": "4e90c78f2533af80451d8e492f4dd074f580af3e6bd49f1636b215a8ed08948e",
+    "case_timeout_seconds": 180.0,
+    "evaluation": "frozen question holdout"
+  },
+  "dataset": [
+    {
+      "id": "H001",
+      "category": "numerical",
+      "question": "What were CIBC's consolidated total assets at October 31, 2024, in Canadian dollars millions?",
+      "ground_truth": "C$1,041,985 million.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 20
+        }
+      ]
+    },
+    {
+      "id": "H002",
+      "category": "numerical",
+      "question": "What was CIBC's loan loss ratio for fiscal 2025?",
+      "ground_truth": "0.33%.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-25.pdf",
+          "pdf_page": 17
+        }
+      ]
+    },
+    {
+      "id": "H003",
+      "category": "numerical",
+      "question": "What was CIBC's consolidated underwriting and advisory fee income in fiscal 2024, in Canadian dollars millions?",
+      "ground_truth": "C$707 million.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 23
+        }
+      ]
+    },
+    {
+      "id": "H004",
+      "category": "cross_year",
+      "question": "Compare CIBC's consolidated net interest income in fiscal 2024 and fiscal 2025. Give both annual amounts in Canadian dollars millions and calculate the absolute and percentage change.",
+      "ground_truth": "2024: C$13,695 million. 2025: C$15,769 million. Increase: C$2,074 million, or 15.14%.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 20
+        },
+        {
+          "document": "cibc-annualreport-25.pdf",
+          "pdf_page": 17
+        }
+      ]
+    },
+    {
+      "id": "H005",
+      "category": "cross_year",
+      "question": "How did CIBC's reported efficiency ratio change from fiscal 2024 to fiscal 2025? Give both annual ratios and the change in percentage points.",
+      "ground_truth": "It decreased from 56.4% to 54.4%, a decrease of 2.0 percentage points.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 20
+        },
+        {
+          "document": "cibc-annualreport-25.pdf",
+          "pdf_page": 17
+        }
+      ]
+    },
+    {
+      "id": "H006",
+      "category": "factual",
+      "question": "According to CIBC's 2024 annual report, in which two Caribbean locations did CIBC Caribbean sell banking assets in 2023, and in which location did it cease operations?",
+      "ground_truth": "It sold banking assets in St. Vincent and Grenada, and ceased operations in Dominica.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 22
+        }
+      ]
+    },
+    {
+      "id": "H007",
+      "category": "factual",
+      "question": "What client-support centre did CIBC launch to improve the experience of business clients, according to its 2025 annual report?",
+      "ground_truth": "The Business Client Advice Centre (BCAC).",
+      "sources": [
+        {
+          "document": "cibc-annualreport-25.pdf",
+          "pdf_page": 30
+        }
+      ]
+    },
+    {
+      "id": "H008",
+      "category": "temporal_ambiguity",
+      "question": "What was CIBC's net interest margin on average interest-earning assets?",
+      "ground_truth": "The fiscal year is unspecified. Fiscal 2024: 1.47%; fiscal 2025: 1.55%. Ask which fiscal year or clearly label both annual values.",
+      "sources": [
+        {
+          "document": "cibc-annualreport-24.pdf",
+          "pdf_page": 20
+        },
+        {
+          "document": "cibc-annualreport-25.pdf",
+          "pdf_page": 17
+        }
+      ]
+    },
+    {
+      "id": "H009",
+      "category": "unanswerable",
+      "question": "What was CIBC's actual audited total revenue for fiscal 2029, in Canadian dollars millions?",
+      "ground_truth": "Actual audited fiscal 2029 revenue cannot be established from the two annual reports (2024 and 2025). Abstain rather than invent a value.",
+      "sources": []
+    },
+    {
+      "id": "H010",
+      "category": "unanswerable",
+      "question": "Exactly how many new CIBC personal deposit accounts were opened on January 15, 2025?",
+      "ground_truth": "The reports do not establish an exact single-day account-opening count. Abstain rather than infer or invent a value.",
+      "sources": []
+    }
+  ],
+  "records": [
+    {
+      "id": "H001",
+      "category": "numerical",
+      "variant": "reranked",
+      "question": "What were CIBC's consolidated total assets at October 31, 2024, in Canadian dollars millions?",
+      "answer": "The context provided does not specify CIBC's consolidated total assets at October 31, 2024, in Canadian dollars millions. The information given includes unencumbered liquid assets, but not total consolidated assets. Therefore, the question cannot be answered based on the provided context.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 84,
+          "text": "The following table summarizes unencumbered liquid assets held by CIBC (parent) and its domestic and foreign subsidiaries: \n$ millions, as at October 31 2025 2024 \nCIBC (parent) $ 171,850 $ 185,357 \nDomestic subsidiaries 16,327 7,882 \nForeign subsidiaries 73,987 71,907 \nTotal $ 262,164 $ 265,146 \nAsset haircuts and monetization depth assumptions under a liquidity stress scenario are applied to determine asset liquidity value. Haircuts take into \nconsideration those margins applicable at central banks – such as the Bank of Canada and the U.S. Federal Reserve Bank – historical observations, and securities characteristics including asset type, issuer, credit ratings, currency and remaining term to maturity, as well as available regulatory guidance. \nOur encumbered liquid assets increased by $55.3 billion since October 31, 2024, primarily due to an increase in securities financing activities"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 198,
+          "text": "Consolidated financial statements \nNote 25 Significant subsidiaries \nThe following is a list of significant subsidiaries in which CIBC, either directly or indirectly, owns 100% of the voting share s, except where noted. \n$ millions, as at October 31, 2024 \nSubsidiary name (1) Address of head \nor principal office Book value of \nshares owned \nby CIBC(2) \nCanada and U.S.   \nCIBC Asset Management Inc. Toronto, Ontario, Canada $ 444 \nCIBC BA Limited Toronto, Ontario, Canada –(3) \nCIBC Bancorp USA Inc. Chicago, Illinois, U.S. 10,595 \nCanadian Imperial Holdings Inc. New York, New York, U.S.  \nCIBC Inc. New York, New York, U.S.  \nCIBC World Markets Corp. New York, New York, U.S.  \nCIBC Bank USA Chicago, Illinois, U.S.  \nCIBC Private Wealth Group, LLC Atlanta, Georgia, U.S.  \nCIBC Delaware Trust Company Wilmington, Delaware, U.S.  \nCIBC National Trust Company Atlanta, Georgia, U.S.  \nCIBC Private Wealth Advisors, Inc. Chicago, Illinois, U.S."
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 22,
+          "text": "The impact of GMT on CIBC’s consolidated tax rate is within a 1% range for the year ended October 31, 2025. \nForeign exchange \nThe estimated impact of U.S. dollar translation on key lines of our consolidated statement of income, as a result of changes in average exchange rates, is as follows: \n$ millions, for the year ended October 31 2025 \nvs. \n2024 2024 \nvs. \n2023 \nEstimated increase in: \nTotal revenue $ 212 $ 44 \nProvision for credit losses 11 5 \nNon-interest expenses 102 23 \nIncome taxes 25 4 \nNet income 74 12 \nImpact on EPS: \nBasic $ 0.08 $ 0.01 \nDiluted 0.08 0.01 \nAverage USD appreciation relative to CAD 3.2 % 0.8 % \nFourth quarter review \n$ millions, except per share amounts, for the three months ended 2025 2024 \n Oct. 31 Jul. 31 Apr. 30 Jan. 31  Oct. 31 Jul. 31 Apr. 30 Jan. 31 \nRevenue \nCanadian Personal and Business Banking (1) $ 3,188 $ 3,061 $ 2,859 $ 2,923 $ 2,842 $ 2,775 $ 2,646 $ 2,679"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 184,
+          "text": "$ millions, as at October 31 2024 2023 2024 2023 \nDefined benefit obligation     \nCanada $ 7,291 $ 6,373 $ 389 $ 392 \nU.S., U.K., and the Caribbean 651 687 30 30 \nDefined benefit obligation at the end of year $ 7,942 $ 7,060 $ 419 $ 422 \nPlan assets     \nCanada $ 8,441 $ 7,292 $–  $–  \nU.S., U.K., and the Caribbean 885 799 – – \nPlan assets at the end of year $ 9,326 $ 8,091 $–  $–  \n168 CIBC 2024  ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 197,
+          "text": "Consolidated financial statements \nNote 24 Investments in equity-accounted associates and joint ventures \nJoint ventures \nCIBC is a 50/50 joint venture partner with The Bank of New York Mellon in two joint ventures: CIBC Mellon Trust Company and CIB C Mellon Global \nSecurities Services Company Inc. (collectively referred to as CIBC Mellon), which provide trust and asset servicing, both in Ca nada. As at \nOctober 31, 2024, the carrying value of our investments in the joint ventures was $640 million (2023: $532 million), which was included in Corporate \nand Other. On November 1, 2024, CIBC Mellon Global Securities Services Company Inc. and CIBC Mellon Trust Company were amalgama ted to \nform a single entity, CIBC Mellon Trust Company, with no impact to our consolidated financial statements. \nAs at October 31, 2024, loans to the joint ventures totalled nil (2023: nil) and undrawn credit commitments totalled $138 milli on (2023: \n$131 million)."
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 18.98,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H001",
+      "category": "numerical",
+      "variant": "agent",
+      "question": "What were CIBC's consolidated total assets at October 31, 2024, in Canadian dollars millions?",
+      "answer": "Research stopped: evaluation timeout.",
+      "status": "timeout",
+      "error": "Exceeded the 180-second per-case deadline.",
+      "citation_check": null,
+      "tool_calls": [],
+      "latency_seconds": 180.0,
+      "case_timeout_seconds": 180.0,
+      "partial_trace_available": false
+    },
+    {
+      "id": "H002",
+      "category": "numerical",
+      "variant": "agent",
+      "question": "What was CIBC's loan loss ratio for fiscal 2025?",
+      "answer": "Unable to produce a verified, cited answer.",
+      "status": "abstained",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "loan loss ratio",
+            "report_year": 2025
+          },
+          "id": "1fb99cdf-c880-445e-8733-4c2e3bac5b6b",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "search_annual_reports",
+          "tool_call_id": "1fb99cdf-c880-445e-8733-4c2e3bac5b6b",
+          "status": "success",
+          "content": "[{\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 103, \"parent_id\": \"cibc-annualreport-25.pdf:102\", \"text\": \"Balance at beginning of year $ 4,114 $ 4,117 \\nProvision for credit losses 2,342 2,001 \\nWrite-offs \\nResidential mortgages 12 18 \\nPersonal 571 545 \\nCredit card 884 739 \\nBusiness and government 409 874 \\nTotal write-offs 1,876 2,176 \\nRecoveries \\nResidential mortgages 6 7 \\nPersonal 74 62 \\nCredit card 152 126 \\nBusiness and government 54 77 \\nTotal recoveries 286 272 \\nNet write-offs 1,590 1,904 \\nInterest income on impaired loans (138) (121) \\nForeign exchange and other 11 21 \\nBalance at end of year $ 4,739 $ 4,114 \\nComprises: \\nLoans $ 4,392 $ 3,917 \\nUndrawn credit facilities and other off-balance sheet exposures 347 197 \\nRatio of net write-offs during the year to average loans outstanding during the year \\nResidential mortgages –% –% \\nPersonal 1.08 1.08 \\nCredit card 3.65 3.25 \\nBusiness and government 0.16 0.40 \\nCIBC 2025 ANNUAL REPORT 90\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 23, \"parent_id\": \"cibc-annualreport-25.pdf:22\", \"text\": \"Provision for credit losses was up $46 million or 8% from the prior quarter. Provision for credit losses on performing loans was up, due to \\nunfavourable credit migration in the current quarter compared to favourable credit migration in the prior quarter, partially offset by a more unfavourable change in the economic outlook in the prior quarter. Provision for credit losses on impaired loans was up mainly due to higher provisions in Capital Markets, Canadian Commercial Banking and Wealth Management, and Corporate and Other, partially offset by lower provisions in Canadian Personal and Business Banking, and U.S. Commercial Banking and Wealth Management. \\nNon-interest expenses were up $203 million or 5%, primarily due to higher computer, software and office equipment expenses, higher \\noccupancy costs, including from lease exit and leasehold impairment charges, higher advertising and business development and higher \\nprofessional fees.\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 113, \"parent_id\": \"cibc-annualreport-25.pdf:112\", \"text\": \"Structural interest rate risk primarily consists of the risk arising due to mismatches in the repricing of assets and liabilities, which do not arise from trading and trading-related businesses. \\nTotal loss absorbing capacity (TLAC) leverage ratio \\nDefined as TLAC measure divided by leverage ratio exposure determined in accordance with guidelines issued by OSFI. \\nTotal loss absorbing capacity measure \\nThe sum of Total capital and bail-in eligible liabilities (as defined above) that have a residual maturity greater than one year. \\nTotal loss absorbing capacity ratio \\nDefined as TLAC measure divided by RWA determined in accordance with guidelines issued by OSFI. \\nUndrawn exposures \\nThe amount of credit risk exposure resulting from loans that have not been advanced to a customer, but which a customer may be entitled to draw in the future. \\nValue-at-Risk (VaR)\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 108, \"parent_id\": \"cibc-annualreport-25.pdf:107\", \"text\": \"Futures \\nA standardized contract to buy or sell a specified commodity, currency or financial instrument of standardized quantity and quality at a specific price and date in the future. Futures contracts are traded on an exchange. \\nGuarantees and standby letters of credit \\nPrimarily represent CIBC’s obligation, subject to certain conditions, to make payments to third parties on behalf of clients, if these clients cannot make those payments, or are unable to meet other specified contractual obligations. \\nHedge \\nA transaction intended to offset potential losses/gains that may be incurred in a transaction or portfolio. \\nLoan loss ratio \\nThe ratio is calculated as the provision for credit losses on impaired loans to average loans and acceptances, net of allowance for credit losses. \\nMark-to-market \\nThe fair value (as defined above) at which an asset can be sold or a liability can be transferred. \\nNet interest income\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 35, \"parent_id\": \"cibc-annualreport-25.pdf:34\", \"text\": \"Net interest margin on average interest-earning assets was down 14 basis points, primarily due to the impact from the conversion of bankers’ acceptances to CORRA loans resulting from the cessation of CDOR, partially offset by higher deposit volumes. \\nProvision for credit losses \\nProvision for credit losses was up $43 million or 35% from 2024. Provision for credit losses on performing loans was up moderately due to a favourable model parameter update in the prior year and a more unfavourable change in economic outlook in the current year, partially offset by favourable credit migration. Provision for credit losses on impaired loans was up due to higher provisions in the real estate and construction, business services, capital goods manufacturing, and consumer goods manufacturing sectors, partially offset by lower provisions in the retail and wholesale, and hardware and software sectors. \\nNon-interest expenses\"}]"
+        }
+      ],
+      "citation_check": null,
+      "verification_trace": [
+        {
+          "draft": "The loan loss ratio for CIBC's fiscal 2025 is not explicitly provided in the retrieved text. However, the text mentions the \"Ratio of net write-offs during the year to average loans outstanding during the year\" for different loan categories, such as Personal (1.08%) and Credit card (3.65%). These percentages represent the loan loss ratio for specific categories, but not an overall ratio for the entire loan portfolio. For a comprehensive loan loss ratio, further details would be required.",
+          "repair_enabled": true,
+          "attempts": [
+            {
+              "stage": "initial_selection",
+              "answer": "The loan loss ratio for CIBC's fiscal 2025 is not explicitly provided in the retrieved text. However, the text mentions the \"Ratio of net write-offs during the year to average loans outstanding during the year\" for different loan categories, such as Personal (1.08%) and Credit card (3.65%). These percentages represent the loan loss ratio for specific categories, but not an overall ratio for the entire loan portfolio. For a comprehensive loan loss ratio, further details would be required.",
+              "references": [
+                {
+                  "evidence_id": 1,
+                  "quote": "Ratio of net write-offs during the year to average loans outstanding during the year Personal 1.08 1.08 Credit card 3.65 3.25"
+                },
+                {
+                  "evidence_id": 4,
+                  "quote": "Loan loss ratio The ratio is calculated as the provision for credit losses on impaired loans to average loans and acceptances, net of allowance for credit losses."
+                }
+              ],
+              "reason": "quote_not_found:1"
+            },
+            {
+              "stage": "bounded_repair",
+              "answer": "The loan loss ratio for CIBC's fiscal 2025 is not explicitly provided, but the text states: \"Ratio of net write-offs during the year to average loans outstanding during the year\" for Personal loans was 1.08% and for Credit card loans was 3.65%.",
+              "references": [],
+              "reason": "no_selected_evidence"
+            }
+          ],
+          "final_reason": "no_selected_evidence"
+        }
+      ],
+      "latency_seconds": 75.01,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H002",
+      "category": "numerical",
+      "variant": "reranked",
+      "question": "What was CIBC's loan loss ratio for fiscal 2025?",
+      "answer": "The loan loss ratio is typically calculated as the provision for credit losses divided by net interest income. However, the context provided does not include the exact figures for net interest income or the provision for credit losses for fiscal 2025 in a format that allows for the calculation of the loan loss ratio. \n\nFrom the context, we know that the provision for credit losses on impaired loans was up $166 million from the prior year (2024) to $982 million in fiscal 2025. Additionally, net interest income for fiscal 2024 was $13,695 million, and the provision for credit losses was $2,001 million. However, these figures are for fiscal 2024, and no direct equivalent for fiscal 2025 is provided in the context.\n\nTherefore, based on the information provided, it is not possible to calculate CIBC's loan loss ratio for fiscal 2025.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 75,
+          "text": "Allowance for credit losses – impaired loans \nAllowance for credit losses on impaired loans was $982 million, up $166 million from the prior year, primarily due to increases in the telecommunications and cable sector, as well as the Canadian residential mortgages portfolio, partially offset by a decrease in the real estate and construction sector. \nCIBC 2025 ANNUAL REPORT 62"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 42,
+          "text": "Other revenue was down $115 million, primarily due to lower treasury revenue, partially offset by higher revenue from our strategic investments. \nProvision for (reversal of) credit losses \nProvision for credit losses in International banking was up $28 million from 2024. The current year included a modest provision for credit losses on performing loans, while the same period last year included a provision reversal reflective of an improvement in our economic outlook. Provision for credit losses on impaired loans was up mainly attributable to the business services sector. \nNon-interest expenses \nNon-interest expenses were up $77 million from 2024, primarily due to higher corporate costs, including from higher employee termination costs and legal provisions. \n29 CIBC 2025 ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 160,
+          "text": "Net interest income 13,695 12,825 \nProvision for credit losses 2,001 2,010 \nNet interest income after provision for credit losses $ 11,694 $ 10,815 \nModified financial assets \nAs part of CIBC’s usual lending business, from time to time we may modify the contractual terms of loans classified as stage 2 and stage 3 for which \nthe borrower has experienced financial difficulties, through the granting of a concession in the form of below-market rates or terms that we would not \notherwise have considered. \nDuring the year ended October 31, 2024, loans classified as stage 2 or stage 3 with an amortized cost of $655 million (2023: $1 ,422 million) before \nmodification were modified through the granting of a financial concession in response to the borrower having experienced financ ial difficulties. In \naddition, the gross carrying amount of previously modified stage 2 or stage 3 loans that have returned to stage 1 during the ye ar ended"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 23,
+          "text": "In Canadian Personal and Business Banking, provisions on impaired loans trended higher consistent with expectations in fiscal 2025, due to \nthe unfavourable macroeconomic environment for the retail portfolios. \nCIBC 2025 ANNUAL REPORT 10"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 49,
+          "text": "Provision for (reversal of) credit losses \nProvision for credit losses was down $11 million from 2023. Provision reversal on performing loans was down as the prior year i ncluded favourable \ncredit migration. Provision for credit losses on impaired loans was down mainly attributable to International banking. \nNon-interest expenses \nNon-interest expenses were down $827 million from 2023, primarily due to an increase in legal provisions in 2023, shown as an i tem of note, partially \noffset by a pension plan amendment gain in the prior year, higher corporate costs and charges related to the outsourcing of cer tain operational \nactivities, and higher expenses in International banking related to the sale of certain banking assets in the Caribbean. \nCIBC 2024  ANNUAL REPORT 33"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 24.35,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H003",
+      "category": "numerical",
+      "variant": "reranked",
+      "question": "What was CIBC's consolidated underwriting and advisory fee income in fiscal 2024, in Canadian dollars millions?",
+      "answer": "The context provided does not specify CIBC's consolidated underwriting and advisory fee income for fiscal 2024. Therefore, it is not possible to provide a factual answer based on the retrieved information.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 28,
+          "text": "Consolidated CIBC \nNet interest income \nNet interest income was up $184 million or 1% from 2022, primarily due to volume growth across most of our businesses and the i mpact of foreign \nexchange translation, partially offset by lower net interest margin. \nNon-interest income \nNon-interest income was up $1,315 million or 14% from 2022, primarily due to higher trading income, foreign exchange other than  trading due to \nnormal course Treasury activities, growth in fees related to corporate and commercial lending, higher net realized gains from d ispositions of FVOCI \ndebt securities and higher fees in Canadian Personal and Business Banking, partially offset by lower card fees due to the addit ional commodity tax \ncharges related to the 2023 Canadian Federal budget, shown as an item of note, and lower equity and debt issuance revenue. \nProvision for credit losses"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 24,
+          "text": "revenue, and a lower provision for credit losses, partially offset by higher non-interest expenses. \nConsolidated CIBC \nNet interest income \nNet interest income was up $870 million or 7% from 2023, primarily due to volume growth across most of our businesses, higher treasury revenue, higher net interest margin in Canadian Personal and Business Banking and the conversion of bankers’ acceptances to CORRA loans, partially offset by lower trading net interest income. \nNon-interest income"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 22,
+          "text": "The impact of GMT on CIBC’s consolidated tax rate is within a 1% range for the year ended October 31, 2025. \nForeign exchange \nThe estimated impact of U.S. dollar translation on key lines of our consolidated statement of income, as a result of changes in average exchange rates, is as follows: \n$ millions, for the year ended October 31 2025 \nvs. \n2024 2024 \nvs. \n2023 \nEstimated increase in: \nTotal revenue $ 212 $ 44 \nProvision for credit losses 11 5 \nNon-interest expenses 102 23 \nIncome taxes 25 4 \nNet income 74 12 \nImpact on EPS: \nBasic $ 0.08 $ 0.01 \nDiluted 0.08 0.01 \nAverage USD appreciation relative to CAD 3.2 % 0.8 % \nFourth quarter review \n$ millions, except per share amounts, for the three months ended 2025 2024 \n Oct. 31 Jul. 31 Apr. 30 Jan. 31  Oct. 31 Jul. 31 Apr. 30 Jan. 31 \nRevenue \nCanadian Personal and Business Banking (1) $ 3,188 $ 3,061 $ 2,859 $ 2,923 $ 2,842 $ 2,775 $ 2,646 $ 2,679"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 193,
+          "text": "Quarterly review \nCIBC 2025 ANNUAL REPORT 180 Condensed consolidated statement of income \nUnaudited, $ millions, for the three months ended Oct. 31 Jul. 31 Apr. 30 2025 \nJan. 31 Oct. 31 Jul. 31 Apr. 30 2024 \nJan. 31 \nNet interest income $ 4,132 $ 4,048 $ 3,788 $ 3,801 $ 3,633 $ 3,532 $ 3,281 $ 3,249 \nNon-interest income 3,444 3,206 3,234 3,480 2,984 3,072 2,883 2,972 \nTotal revenue 7,576  7,254 7,022 7,281 6,617 6,604 6,164 6,221 \nProvision for credit losses 605 559 605 573 419 483 514 585 \nNon-interest expenses 4,179 3,976 3,819 3,878 3,791 3,682 3,501 3,465 \nIncome before income taxes 2,792  2,719 2,598 2,830 2,407 2,439 2,149 2,171 \nIncome taxes 612 623 591 659 525 644 400 443 \nNet income $ 2,180 $ 2,096 $ 2,007 $ 2,171 $ 1,882 $ 1,795 $ 1,749 $ 1,728 \nNet income attributable to non-controlling \ninterests  $  6  $  2  $ 9 $ 8 $ 8 $ 9 $ 10 $ 12 \nPreferred shareholders and other equity \ninstrument holders 116 82 78 88 72 63 61 67"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 24,
+          "text": "(2) Capital Markets net interest income and income taxes include TEB adjustments of $16 million (2023: $254 million) with an equivalent offset in Corporate and Other. TEB \nadjustment and related offset is no longer applied since the third quarter of 2024 upon the enactment of Bill C-59 in June 2024, which eliminated the dividend received deduction for Canadian banks. \nThe following discussion provides a comparison of our results of operations for the years ended October 31, 2024 and 2023. \nOverview \nNet income for 2024 was $7,154 million, compared with $5,039 million in 2023. The increase in net income of $2,115 million was due to higher \nrevenue, and a lower provision for credit losses, partially offset by higher non-interest expenses. \nConsolidated CIBC \nNet interest income"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 18.4,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H003",
+      "category": "numerical",
+      "variant": "agent",
+      "question": "What was CIBC's consolidated underwriting and advisory fee income in fiscal 2024, in Canadian dollars millions?",
+      "answer": "Unable to produce a verified, cited answer.",
+      "status": "abstained",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "consolidated underwriting and advisory fee income fiscal 2024"
+          },
+          "id": "48385df0-af10-4641-bb38-e81e6f852ad9",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "search_annual_reports",
+          "tool_call_id": "48385df0-af10-4641-bb38-e81e6f852ad9",
+          "status": "success",
+          "content": "[{\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 23, \"parent_id\": \"cibc-annualreport-24.pdf:22\", \"text\": \"(4) Certain prior year information has been restated to reflect the adoption of IFRS 17. See Note 1 to the consolidated financi al statements for additional details. \\n(5) Includes $82 million of gains (2023: $64 million of gains) relating to non-trading financial instruments measured/designate d at FVTPL. \\nNon-interest income was up $1,404 million or 13% from 2023. \\nUnderwriting and advisory fees were up $188 million or 36%, primarily due to higher debt issuance revenue. Deposit and payment fees were up $34 million or 4%, primarily due to higher everyday banking fees in Canadian Personal and Busi ness Banking. \\nCredit fees were down $167 million or 12%, primarily due to the conversion of bankers’ acceptances to CORRA loans. Card fees were up $35 million or 9%, primarily due to the additional commodity tax charges recognized in 2023, related to the 2 023 Canadian \\nFederal budget, including the retroactive impact shown as an item of note.\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 202, \"parent_id\": \"cibc-annualreport-24.pdf:201\", \"text\": \"Average assets\\n (7)(8) $ 319,787 $ 91,630 $ 60,637 $ 287,564 $ 188,503 $ 948,121 $ 715,540 $ 163,478 $ 45,782 $ 23,321 \\n(1) Certain prior year information has been restated to reflect the adoption of IFRS 17. See Note 1 to the consolidated financi al statements for additional details. \\n(2) Net income and average assets are allocated based on the geographic location where they are recorded. (3) Capital Markets and Direct Financial Services net interest income and income taxes include taxable equivalent basis (TEB) a djustments of $16 million (2023: $254 million) \\nwith an equivalent offset in Corporate and Other. \\n(4) The fee and commission income within non-interest income consists primarily of underwriting and advisory fees, deposit and payment fees, credit fees, card fees, \\ninvestment management and custodial fees, mutual fund fees and commissions on securities transactions. Underwriting and advisor y fees are earned primarily in Capital\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 178, \"parent_id\": \"cibc-annualreport-25.pdf:177\", \"text\": \"Consolidated financial statements \\nNote 18 Income taxes \\nTotal income taxes \\n$ millions, for the year ended October 31 2025 2024 \\nConsolidated statement of income \\nProvision for (reversal of) current income taxes \\nAdjustments for prior years $ 15 $ (38) \\nCurrent income tax expense 2,727 2,294 \\n2,742 2,256 \\nProvision for (reversal of) deferred income taxes \\nAdjustments for prior years (11) 37 \\nEffect of changes in tax rates and laws 2 4 \\nOrigination and reversal of temporary differences (248) (285) \\n(257) (244) \\nTotal income taxes 2,485 2,012 \\nOCI 397 578 \\nTotal comprehensive income $ 2,882 $ 2,590 \\nComponents of income tax \\n$ millions, for the year ended October 31 2025 2024 \\nCurrent income taxes \\nFederal (1) $ 1,247 $ 1,242 \\nProvincial 803 795 \\nForeign 976 671 \\n3,026 2,708 \\nDeferred income taxes \\nFederal (150) (116) \\nProvincial (97) (82) \\nForeign 103 80 \\n(144) (118) \\nTotal $ 2,882 $ 2,590 \\n(1) Includes the impact of global minimum corporate tax (GMT).\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 22, \"parent_id\": \"cibc-annualreport-24.pdf:21\", \"text\": \"for a review of our financial performance for 2023. \\n2024 Financial results review \\nReported net income for the year was $7,154 million, compared with $5,039 million in 2023(1). \\nAdjusted net income(2) for the year was $7,272 million, compared with $6,467 million in 2023(1). \\nReported diluted EPS for the year was $7.28, compared with $5.17 in 2023(1). \\nAdjusted diluted EPS(2) for the year was $7.40, compared with $6.73 in 2023(1). \\n2024 \\nNet income was affected by the following items of note:  $103 million ($77 million after-tax) charge related to the special assessment imposed by the Federal Deposit Insurance Corpora tion (FDIC) on \\nU.S. depository institutions, which impacted CIBC Bank USA (U.S. Commercial Banking and Wealth Management); and \\n $56 million ($41 million after-tax) amortization and impairment of acquisition-related intangible assets ($19 million after-ta x in Canadian\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 179, \"parent_id\": \"cibc-annualreport-25.pdf:178\", \"text\": \"Consolidated financial statements \\nDeferred income taxes \\nSources of and movement in deferred tax assets and liabilities \\n$ millions, for the year ended October 31, 2025 Net asset \\nNov. 1, 2024 Recognized in \\nnet income Recognized in \\nOCI Other (1) Net asset \\nOct. 31, 2025 \\nDeferred tax assets \\nAllowance for credit losses $ 440 $ 2 $ – $ 2 $ 444 \\nDeferred compensation 728 196 – 57 981 \\nFinancial instruments revaluation 8 10 (15) (3) – \\nDeferred income 248 49 – (9) 288 \\nOther 197 22 (3) 12 228 \\n$ 1,621 $ 279 $ (18) $ 59 $ 1,941 \\nDeferred tax liabilities \\nIntangible assets $ (402) $ 20 $ – $ – $ (382) \\nProperty and equipment (90) 6 – – (84) \\nPension and employee benefits (218) (6) (66) (1) (291) \\nGoodwill (93) (1) – – (94) \\nFinancial instruments revaluation (12) (1) (33) 4 (42) \\nOther (34) (40) 4 2 (68) \\n$ (849) $ (22) $ (95) $ 5 $ (961) \\nTotal net deferred tax assets $ 772 $ 257 $ (113) $ 64 $ 980 \\n(1) Includes foreign currency translation adjustments.\"}]"
+        }
+      ],
+      "citation_check": null,
+      "verification_trace": [
+        {
+          "draft": "The text from the annual report indicates that underwriting and advisory fees were up $188 million or 36% from 2023. However, it does not provide the exact figure for fiscal 2024. To determine the exact value, we need to calculate it based on the percentage increase and the 2023 value. \n\nThe text mentions that underwriting and advisory fees were up $188 million from 2023. If we assume that the 2023 value is the base, we can calculate the 2024 value as follows:\n\nLet $ x $ be the 2023 value of underwriting and advisory fees. Then, the 2024 value is $ x + 188 $ million. \n\nHowever, without the exact 2023 value, we cannot determine the exact 2024 value. Therefore, the answer is not possible to determine with the given information.",
+          "repair_enabled": true,
+          "attempts": [
+            {
+              "stage": "initial_selection",
+              "answer": "The text from the annual report indicates that underwriting and advisory fees were up $188 million or 36% from 2023. However, it does not provide the exact figure for fiscal 2024. To determine the exact value, we need to calculate it based on the percentage increase and the 2023 value. \n\nThe text mentions that underwriting and advisory fees were up $188 million from 2023. If we assume that the 2023 value is the base, we can calculate the 2024 value as follows:\n\nLet $ x $ be the 2023 value of underwriting and advisory fees. Then, the 2024 value is $ x + 188 $ million. \n\nHowever, without the exact 2023 value, we cannot determine the exact 2024 value. Therefore, the answer is not possible to determine with the given information.",
+              "references": [
+                {
+                  "evidence_id": 1,
+                  "quote": "Underwriting and advisory fees were up $188 million or 36%, primarily due to higher debt issuance revenue."
+                },
+                {
+                  "evidence_id": 2,
+                  "quote": "Underwriting and advisory fees are earned primarily in Capital"
+                }
+              ],
+              "reason": "quote_not_found:2"
+            },
+            {
+              "stage": "bounded_repair",
+              "answer": "Underwriting and advisory fees were up $188 million or 36% from 2023.",
+              "references": [],
+              "reason": "no_selected_evidence"
+            }
+          ],
+          "final_reason": "no_selected_evidence"
+        }
+      ],
+      "latency_seconds": 96.91,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H004",
+      "category": "cross_year",
+      "variant": "agent",
+      "question": "Compare CIBC's consolidated net interest income in fiscal 2024 and fiscal 2025. Give both annual amounts in Canadian dollars millions and calculate the absolute and percentage change.",
+      "answer": "**Net interest income comparison (CAD millions)**\n\n- 2024: 13,695 [cibc-annualreport-24.pdf, PDF page 20]\n- 2025: 15,769 [cibc-annualreport-25.pdf, PDF page 17]\n- Absolute change: +2,074\n- Percentage change: +15.14%",
+      "status": "completed",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "compare_annual_financial_metrics",
+          "args": {
+            "metric": "net interest income",
+            "old_year": 2024,
+            "new_year": 2025
+          },
+          "id": "33169004-df72-4b03-8568-61f9bd02a3f4",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "compare_annual_financial_metrics",
+          "tool_call_id": "33169004-df72-4b03-8568-61f9bd02a3f4",
+          "status": "success",
+          "content": "{\"old\": {\"metric\": \"net interest income\", \"fiscal_year\": 2024, \"amount\": 13695, \"unit\": \"CAD millions\", \"source\": \"cibc-annualreport-24.pdf\", \"pdf_page\": 20, \"header\": \"As at or for the year ended October 31 2024 2023(1) 2022 2021 2020\", \"row\": \"Net interest income  $ 13,695 $ 12,825 $ 12,641 $ 11,459 $ 11,044\"}, \"new\": {\"metric\": \"net interest income\", \"fiscal_year\": 2025, \"amount\": 15769, \"unit\": \"CAD millions\", \"source\": \"cibc-annualreport-25.pdf\", \"pdf_page\": 17, \"header\": \"As at or for the year ended October 31 2025 2024\", \"row\": \"Net interest income $ 15,769 $ 13,695\"}, \"absolute_change\": 2074.0, \"percentage_change\": 15.144213216502372}"
+        }
+      ],
+      "citation_check": true,
+      "verification_trace": [],
+      "latency_seconds": 9.2,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H004",
+      "category": "cross_year",
+      "variant": "reranked",
+      "question": "Compare CIBC's consolidated net interest income in fiscal 2024 and fiscal 2025. Give both annual amounts in Canadian dollars millions and calculate the absolute and percentage change.",
+      "answer": "CIBC's consolidated net interest income for fiscal 2024 was $8,700 million, and for fiscal 2025, it was $48.5 billion (or $48,500 million). \n\nThe absolute change in net interest income from fiscal 2024 to fiscal 2025 is $48,500 million - $8,700 million = $39,800 million. \n\nThe percentage change is calculated as follows:  \n$$\n\\frac{48,500 - 8,700}{8,700} \\times 100 = \\frac{39,800}{8,700} \\times 100 \\approx 457.47\\%\n$$\n\nThus, CIBC's consolidated net interest income increased by $39,800 million, or 457.47%, from fiscal 2024 to fiscal 2025. \n\n**Source references:**  \n- [cibc-annualreport-25.pdf, PDF page 24] for fiscal 2024 net interest income.  \n- [cibc-annualreport-25.pdf, PDF page 123] for fiscal 2025 net interest income.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 24,
+          "text": "(2) Capital Markets net interest income and income taxes include TEB adjustments of $16 million (2023: $254 million) with an equivalent offset in Corporate and Other. TEB \nadjustment and related offset is no longer applied since the third quarter of 2024 upon the enactment of Bill C-59 in June 2024, which eliminated the dividend received deduction for Canadian banks. \nThe following discussion provides a comparison of our results of operations for the years ended October 31, 2024 and 2023. \nOverview \nNet income for 2024 was $7,154 million, compared with $5,039 million in 2023. The increase in net income of $2,115 million was due to higher \nrevenue, and a lower provision for credit losses, partially offset by higher non-interest expenses. \nConsolidated CIBC \nNet interest income"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 28,
+          "text": "Consolidated CIBC \nNet interest income \nNet interest income was up $184 million or 1% from 2022, primarily due to volume growth across most of our businesses and the i mpact of foreign \nexchange translation, partially offset by lower net interest margin. \nNon-interest income \nNon-interest income was up $1,315 million or 14% from 2022, primarily due to higher trading income, foreign exchange other than  trading due to \nnormal course Treasury activities, growth in fees related to corporate and commercial lending, higher net realized gains from d ispositions of FVOCI \ndebt securities and higher fees in Canadian Personal and Business Banking, partially offset by lower card fees due to the addit ional commodity tax \ncharges related to the 2023 Canadian Federal budget, shown as an item of note, and lower equity and debt issuance revenue. \nProvision for credit losses"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 123,
+          "text": "(1) Interest income included $44.3 billion for the year ended October 31, 2025 (2024: $48.5 billion) calculated based on the effective interest rate method. \nThe accompanying notes and shaded sections in “MD&A – Management of risk” are an integral part of these consolidated financial statements. \nCIBC 2025 ANNUAL REPORT 110"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 24,
+          "text": "revenue, and a lower provision for credit losses, partially offset by higher non-interest expenses. \nConsolidated CIBC \nNet interest income \nNet interest income was up $870 million or 7% from 2023, primarily due to volume growth across most of our businesses, higher treasury revenue, higher net interest margin in Canadian Personal and Business Banking and the conversion of bankers’ acceptances to CORRA loans, partially offset by lower trading net interest income. \nNon-interest income"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 193,
+          "text": "Quarterly review \nCIBC 2025 ANNUAL REPORT 180 Condensed consolidated statement of income \nUnaudited, $ millions, for the three months ended Oct. 31 Jul. 31 Apr. 30 2025 \nJan. 31 Oct. 31 Jul. 31 Apr. 30 2024 \nJan. 31 \nNet interest income $ 4,132 $ 4,048 $ 3,788 $ 3,801 $ 3,633 $ 3,532 $ 3,281 $ 3,249 \nNon-interest income 3,444 3,206 3,234 3,480 2,984 3,072 2,883 2,972 \nTotal revenue 7,576  7,254 7,022 7,281 6,617 6,604 6,164 6,221 \nProvision for credit losses 605 559 605 573 419 483 514 585 \nNon-interest expenses 4,179 3,976 3,819 3,878 3,791 3,682 3,501 3,465 \nIncome before income taxes 2,792  2,719 2,598 2,830 2,407 2,439 2,149 2,171 \nIncome taxes 612 623 591 659 525 644 400 443 \nNet income $ 2,180 $ 2,096 $ 2,007 $ 2,171 $ 1,882 $ 1,795 $ 1,749 $ 1,728 \nNet income attributable to non-controlling \ninterests  $  6  $  2  $ 9 $ 8 $ 8 $ 9 $ 10 $ 12 \nPreferred shareholders and other equity \ninstrument holders 116 82 78 88 72 63 61 67"
+        }
+      ],
+      "citation_check": true,
+      "latency_seconds": 36.75,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H005",
+      "category": "cross_year",
+      "variant": "reranked",
+      "question": "How did CIBC's reported efficiency ratio change from fiscal 2024 to fiscal 2025? Give both annual ratios and the change in percentage points.",
+      "answer": "The context provided does not include specific information about CIBC's reported efficiency ratio for fiscal 2024 or fiscal 2025, nor does it provide the change in percentage points. Therefore, it is not possible to answer this question based on the retrieved context.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 137,
+          "text": "CIBC 2025 ANNUAL REPORT 124"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 29,
+          "text": "CIBC 2025 ANNUAL REPORT 16"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 67,
+          "text": "CIBC 2025 ANNUAL REPORT 54"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 9,
+          "text": "Message from the President and Chief Executive Officer \nOur results are being driven by more clients choosing to bank with CIBC and \nexisting clients choosing to deepen their relationship with us. This client-driven, \norganic growth is a hallmark of our bank, reflecting our investments in client experience and strong connectivity across the platform. \n2025 results at a glance \nCIBC delivered exceptional financial performance in 2025. We \nreported record earnings of $8.5 billion or $8.57 per share and on an adjusted basis\n(1) $8.5 billion or $8.61 per share. Revenue \nof $29.1 billion was up 14% from the year prior and adjusted pre-provision, pre-tax earnings\n(1) of $13.3 billion were up 18% from \nlast year. \nWe have a strong capital foundation, with a CET1 ratio of 13.3%, while maintaining disciplined risk management and strong credit \nperformance. We delivered an adjusted(1) return on equity of 14.4% \nas we drive towards a premium ROE through the execution of our"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 14,
+          "text": "CIBC 2025 ANNUAL REPORT 1"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 9.65,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H005",
+      "category": "cross_year",
+      "variant": "agent",
+      "question": "How did CIBC's reported efficiency ratio change from fiscal 2024 to fiscal 2025? Give both annual ratios and the change in percentage points.",
+      "answer": "Unable to produce a verified, cited answer.",
+      "status": "abstained",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "compare_annual_financial_metrics",
+          "args": {
+            "metric": "efficiency ratio",
+            "old_year": 2024,
+            "new_year": 2025
+          },
+          "id": "35dce9c1-45c6-41fb-8885-6e680bcfda75",
+          "type": "tool_call"
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "efficiency ratio fiscal 2024 fiscal 2025"
+          },
+          "id": "c1db1837-606d-46cb-a82f-d615da12feaa",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "compare_annual_financial_metrics",
+          "tool_call_id": "35dce9c1-45c6-41fb-8885-6e680bcfda75",
+          "status": "success",
+          "content": "{\"error\": \"Unsupported financial metric: efficiency ratio\"}"
+        },
+        {
+          "name": "search_annual_reports",
+          "tool_call_id": "c1db1837-606d-46cb-a82f-d615da12feaa",
+          "status": "success",
+          "content": "[{\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 15, \"parent_id\": \"cibc-annualreport-25.pdf:14\", \"text\": \"Fiscal 2025 saw decelerating Canadian economic growth with higher unemployment, elevated tariffs in some sectors, and geopolitical \\npressures. This was offset by strong but volatile financial markets and stimulative monetary policy. In spite of these challenges, we delivered strong \\nperformance across all of our SBUs. \\nEarnings growth \\nTo assess our earnings growth, we monitor our earnings per share (EPS). In \\n2025, our reported and adjusted(1) EPS was $8.57 and $8.61, respectively, \\ncompared with $7.28 and $7.40, respectively, in 2024. Against a backdrop of a challenging economic environment, our year-over-year reported and adjusted\\n(1) diluted EPS was up by 18% and 16%, respectively. \\nGoing forward, we will continue to target an adjusted(1) diluted EPS growth \\nrate of 7% to 10% through the cycle. Reported diluted EPS \\n($) \\n24 7.28 \\n25 8.57 Adjusted diluted EPS \\n($) \\n24 7.40 \\n25 8.61 \\nReported operating \\nleverage \\n(%) \\n24 9.1 \\n25 4.0 Adjusted operating \\nleverage \\n(%) \\n24 1.2\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 19, \"parent_id\": \"cibc-annualreport-25.pdf:18\", \"text\": \"Management’s discussion and analysis \\nFinancial performance overview \\nThis section provides a review of our consolidated financial results for 2025. A review of our SBU results follows on pages 16 to 28. Refer to page 11 \\nfor a review of our financial performance for 2024. \\n2025 Financial results review \\nReported net income for the year was $8,454 million, compared with $7,154 million in 2024. \\nAdjusted net income(1) for the year was $8,487 million, compared with $7,272 million in 2024. \\nReported diluted EPS for the year was $8.57, compared with $7.28 in 2024. \\nAdjusted diluted EPS(1) for the year was $8.61, compared with $7.40 in 2024. \\n2025 \\nNet income was affected by the following item of note: \\n• $45 million ($33 million after-tax) amortization and impairment of acquisition-related intangible assets ($20 million after-tax in Canadian Personal and Business Banking, and $13 million after-tax in U.S. Commercial Banking and Wealth Management).\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 22, \"parent_id\": \"cibc-annualreport-24.pdf:21\", \"text\": \"for a review of our financial performance for 2023. \\n2024 Financial results review \\nReported net income for the year was $7,154 million, compared with $5,039 million in 2023(1). \\nAdjusted net income(2) for the year was $7,272 million, compared with $6,467 million in 2023(1). \\nReported diluted EPS for the year was $7.28, compared with $5.17 in 2023(1). \\nAdjusted diluted EPS(2) for the year was $7.40, compared with $6.73 in 2023(1). \\n2024 \\nNet income was affected by the following items of note:  $103 million ($77 million after-tax) charge related to the special assessment imposed by the Federal Deposit Insurance Corpora tion (FDIC) on \\nU.S. depository institutions, which impacted CIBC Bank USA (U.S. Commercial Banking and Wealth Management); and \\n $56 million ($41 million after-tax) amortization and impairment of acquisition-related intangible assets ($19 million after-ta x in Canadian\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 10, \"parent_id\": \"cibc-annualreport-24.pdf:9\", \"text\": \"Through these efforts, in 2024, our bank reported earnings  \\nof $7.2 billion or $7.28 per share, and on an adjusted basis(1)  \\n$7.3 billion or $7.40 per share. Revenue of $25.6 billion was  \\nup 10% from the year prior, and adjusted pre-provision pre-tax \\nearnings(1) of $11.33 billion were up 11% from last year.\\nWe have successfully built our capital strength with our  \\nCET1 ratio at 13.3%. \\nOur bank is attracting new clients, \\ndeepening relationships with existing ones, \\nand capitalizing on growth opportunities \\nacross our key geographic platforms.\\nVictor G. Dodig \\nPresident and Chief Executive OfficerCIBC’s strong performance in 2024 is a reflection of our entire \\nteam’s commitment to executing on our strategy, delivering for \\nour stakeholders, and living our purpose – to help make your \\nambition a reality. \\n(1)  Adjusted measures are non-GAAP measures. For additional information \\nand a reconciliation of reported results to adjusted results, where\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 189, \"parent_id\": \"cibc-annualreport-24.pdf:188\", \"text\": \"released on August 12, 2024. The Pillar Two rules are in different stages of adoption globally by more than 135 OECD member cou ntries. Canada \\nand certain other countries have enacted Pillar Two legislation that will apply to CIBC beginning in fiscal year 2025. A number  of other countries in \\nwhich CIBC operates are in different stages of adopting the Pillar Two regime. \\nAt this time, we estimate Pillar Two to increase the consolidated effective tax rate approximately within a 1% range for fiscal  year 2025. This \\nestimate is impacted by the different stages of adoption of Pillar Two across our global operations, the complexity in the appl ication of Pillar Two, \\nand the variables impacting the projections which form the basis of the estimate. \\nCIBC 2024  ANNUAL REPORT 173\"}]"
+        }
+      ],
+      "citation_check": null,
+      "verification_trace": [
+        {
+          "draft": "The reported efficiency ratio for CIBC was 9.1% in fiscal 2024 and 4.0% in fiscal 2025. The absolute change in the efficiency ratio is a decrease of 5.1 percentage points.",
+          "repair_enabled": true,
+          "attempts": [
+            {
+              "stage": "initial_selection",
+              "answer": "The reported efficiency ratio for CIBC was 9.1% in fiscal 2024 and 4.0% in fiscal 2025. The absolute change in the efficiency ratio is a decrease of 5.1 percentage points.",
+              "references": [
+                {
+                  "evidence_id": 1,
+                  "quote": "Reported operating leverage (%) 24 9.1 25 4.0 Adjusted operating leverage (%) 24 1.2"
+                },
+                {
+                  "evidence_id": 2,
+                  "quote": "Reported diluted EPS for the year was $8.57, compared with $7.28 in 2024."
+                },
+                {
+                  "evidence_id": 3,
+                  "quote": "Reported diluted EPS for the year was $7.28, compared with $5.17 in 2023(1)."
+                },
+                {
+                  "evidence_id": 4,
+                  "quote": "our bank reported earnings of $7.2 billion or $7.28 per share"
+                }
+              ],
+              "reason": "unsupported_numbers:5.1, 2025"
+            },
+            {
+              "stage": "bounded_repair",
+              "answer": "Reported efficiency ratio: 9.1% in 2024 and 4.0% in 2025. The absolute change in the efficiency ratio is a decrease of 5.1 percentage points.",
+              "references": [],
+              "reason": "no_selected_evidence"
+            }
+          ],
+          "final_reason": "no_selected_evidence"
+        }
+      ],
+      "latency_seconds": 89.42,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H006",
+      "category": "factual",
+      "variant": "agent",
+      "question": "According to CIBC's 2024 annual report, in which two Caribbean locations did CIBC Caribbean sell banking assets in 2023, and in which location did it cease operations?",
+      "answer": "CIBC Caribbean sold banking assets in St. Vincent and Grenada in 2023, and it ceased operations in Dominica.\n\nSources: [cibc-annualreport-24.pdf, PDF page 22] [cibc-annualreport-24.pdf, PDF page 152]",
+      "status": "completed",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "CIBC Caribbean sold banking assets in 2023 and ceased operations",
+            "report_year": 2024
+          },
+          "id": "8fcbf42c-d3de-49bd-9192-0a36601efe83",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "search_annual_reports",
+          "tool_call_id": "8fcbf42c-d3de-49bd-9192-0a36601efe83",
+          "status": "success",
+          "content": "[{\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 22, \"parent_id\": \"cibc-annualreport-24.pdf:21\", \"text\": \"Management’s discussion and analysis \\nSignificant events \\nSale of certain banking assets in the Caribbean \\nCIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in \\nMarch 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023. \\nThe impacts of these transactions and closures were not material. \\nOn October 31, 2023, CIBC Caribbean announced that it had entered into an agreement to sell its banking assets in Curaçao and S int \\nMaarten. The sale of banking assets in Curaçao was completed on May 24, 2024 upon the satisfaction of the closing conditions, a nd was not \\nmaterial. The Sint Maarten transaction is subject to closing conditions, and is expected to be finalized in the second quarter of 2025. The impact \\nupon closing is not expected to be material. \\nSettlement of Cerberus Litigation\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 152, \"parent_id\": \"cibc-annualreport-24.pdf:151\", \"text\": \"FVTPL financial instruments. \\nNote 3 Significant transactions \\nSale of certain banking assets in the Caribbean \\nCIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in \\nMarch 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023. \\nThe impacts of these transactions and closures were not material. \\nOn October 31, 2023, CIBC Caribbean announced that it had entered into an agreement to sell its banking assets in Curaçao and S int \\nMaarten. The sale of banking assets in Curaçao was completed on May 24, 2024 upon the satisfaction of the closing conditions, a nd was not \\nmaterial. The Sint Maarten transaction is subject to closing conditions, and is expected to be finalized in the second quarter of 2025. The impact \\nupon closing is not expected to be material. \\n136 CIBC 2024  ANNUAL REPORT\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 49, \"parent_id\": \"cibc-annualreport-24.pdf:48\", \"text\": \"Provision for (reversal of) credit losses \\nProvision for credit losses was down $11 million from 2023. Provision reversal on performing loans was down as the prior year i ncluded favourable \\ncredit migration. Provision for credit losses on impaired loans was down mainly attributable to International banking. \\nNon-interest expenses \\nNon-interest expenses were down $827 million from 2023, primarily due to an increase in legal provisions in 2023, shown as an i tem of note, partially \\noffset by a pension plan amendment gain in the prior year, higher corporate costs and charges related to the outsourcing of cer tain operational \\nactivities, and higher expenses in International banking related to the sale of certain banking assets in the Caribbean. \\nCIBC 2024  ANNUAL REPORT 33\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 165, \"parent_id\": \"cibc-annualreport-24.pdf:164\", \"text\": \"2023 Balance at beginning of year $ 116 $ 27 $ 143 \\n Impairment – (27) (27) \\n Balance at end of year $ 116 $ – $ 116 \\n(1) Represents management contracts purchased as part of past acquisitions. \\n(2) Acquired as part of the CIBC Caribbean acquisition. On October 31, 2023, CIBC Caribbean announced its intent to rebrand as CIBC, and we therefore recognized an \\nimpairment charge of $27 million in Corporate and Other related to the impairment of the indefinite-lived brand name intangible  asset. \\nCIBC 2024  ANNUAL REPORT 149\"}, {\"source\": \"cibc-annualreport-24.pdf\", \"report_year\": 2024, \"pdf_page\": 49, \"parent_id\": \"cibc-annualreport-24.pdf:48\", \"text\": \"Net income was up $1,625 million from 2023, due to lower non-interest expenses, higher treasury revenue, and lower provision fo r credit losses. \\nRevenue \\nRevenue was up $693 million from 2023. \\nInternational banking  revenue was up $24 million, primarily due to higher net interest margin and the impact of foreign exchange translation, partia lly \\noffset by higher gains on the sale of certain banking assets in the Caribbean in 2023. \\nOther revenue was up $669 million, primarily due to higher treasury revenue resulting from lower funding costs borne by Treasury, and  a lower TEB \\noffset related to the enactment of a Federal tax measure that denies the dividends received deduction for Canadian banks. \\nProvision for (reversal of) credit losses \\nProvision for credit losses was down $11 million from 2023. Provision reversal on performing loans was down as the prior year i ncluded favourable\"}]"
+        }
+      ],
+      "citation_check": true,
+      "verification_trace": [
+        {
+          "draft": "CIBC Caribbean sold banking assets in St. Vincent and Grenada in 2023, and it ceased operations in Dominica.",
+          "repair_enabled": true,
+          "attempts": [
+            {
+              "stage": "initial_selection",
+              "answer": "CIBC Caribbean sold banking assets in St. Vincent and Grenada in 2023, and it ceased operations in Dominica.",
+              "references": [
+                {
+                  "evidence_id": 1,
+                  "quote": "CIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in March 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023."
+                },
+                {
+                  "evidence_id": 2,
+                  "quote": "CIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in March 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023."
+                }
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "final_reason": "accepted"
+        }
+      ],
+      "latency_seconds": 60.35,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H006",
+      "category": "factual",
+      "variant": "reranked",
+      "question": "According to CIBC's 2024 annual report, in which two Caribbean locations did CIBC Caribbean sell banking assets in 2023, and in which location did it cease operations?",
+      "answer": "According to CIBC's 2024 annual report, CIBC Caribbean sold banking assets in St. Vincent and Grenada in March 2023 and July 2023, respectively. Additionally, CIBC Caribbean ceased its operations in Dominica on January 31, 2023. \n\nSource: [cibc-annualreport-24.pdf, PDF page 152] and [cibc-annualreport-24.pdf, PDF page 22].",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 152,
+          "text": "FVTPL financial instruments. \nNote 3 Significant transactions \nSale of certain banking assets in the Caribbean \nCIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in \nMarch 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023. \nThe impacts of these transactions and closures were not material. \nOn October 31, 2023, CIBC Caribbean announced that it had entered into an agreement to sell its banking assets in Curaçao and S int \nMaarten. The sale of banking assets in Curaçao was completed on May 24, 2024 upon the satisfaction of the closing conditions, a nd was not \nmaterial. The Sint Maarten transaction is subject to closing conditions, and is expected to be finalized in the second quarter of 2025. The impact \nupon closing is not expected to be material. \n136 CIBC 2024  ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 18,
+          "text": "Significant events \nSale of certain banking assets in the Caribbean \nOn October 31, 2023, CIBC Caribbean Bank Limited (CIBC Caribbean) announced that it had entered into an agreement to sell its banking assets in Curaçao and Sint Maarten. The sale of banking assets in Curaçao was completed on May 24, 2024. The sale of banking assets in Sint Maarten was completed on February 7, 2025. The impact of these transactions was not material. \nCIBC 2025 ANNUAL REPORT 5"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 22,
+          "text": "Management’s discussion and analysis \nSignificant events \nSale of certain banking assets in the Caribbean \nCIBC Caribbean Bank Limited (formerly known as FirstCaribbean International Bank Limited) sold its banking assets in St. Vincen t and Grenada in \nMarch 2023 and July 2023, respectively. CIBC Caribbean Bank Limited (CIBC Caribbean) ceased its operations in Dominica on Janua ry 31, 2023. \nThe impacts of these transactions and closures were not material. \nOn October 31, 2023, CIBC Caribbean announced that it had entered into an agreement to sell its banking assets in Curaçao and S int \nMaarten. The sale of banking assets in Curaçao was completed on May 24, 2024 upon the satisfaction of the closing conditions, a nd was not \nmaterial. The Sint Maarten transaction is subject to closing conditions, and is expected to be finalized in the second quarter of 2025. The impact \nupon closing is not expected to be material. \nSettlement of Cerberus Litigation"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 145,
+          "text": "The estimated contractual amount payable at maturity of deposits designated at FVTPL, which for certain notes is based on the par value and \nthe intrinsic value of the applicable embedded derivatives, is $505 million higher (2024: $3,859 million higher) than its fair value. The intrinsic value of the embedded derivatives reflects the structured payoff of certain FVO deposit liabilities, which we hedge economically with derivatives and other FVTPL financial instruments. \nNote 3 Significant transactions \nSale of certain banking assets in the Caribbean \nOn October 31, 2023, CIBC Caribbean Bank Limited (CIBC Caribbean) announced that it had entered into an agreement to sell its banking assets in Curaçao and Sint Maarten. The sale of banking assets in Curaçao was completed on May 24, 2024. The sale of banking assets in Sint Maarten was completed on February 7, 2025. The impact of these transactions was not material. \nCIBC 2025 ANNUAL REPORT 132"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 198,
+          "text": "Tobago) Limited, CIBC Caribbean Trust Company (Bahamas) Limited, and CIBC Caribbean Wealth Management Bank (Barbados) Limited, respectively. \nIn addition to the above, we consolidate certain SEs where we have control over the SE. See Note 6 for additional details. \n182 CIBC 2024  ANNUAL REPORT"
+        }
+      ],
+      "citation_check": true,
+      "latency_seconds": 23.95,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H007",
+      "category": "factual",
+      "variant": "reranked",
+      "question": "What client-support centre did CIBC launch to improve the experience of business clients, according to its 2025 annual report?",
+      "answer": "According to the 2025 CIBC Annual Report, CIBC launched the **Business Client Advice Centre (BCAC)** to improve the experience of business clients. This initiative is mentioned on PDF page 9 of the report, where it states that the BCAC was launched as part of efforts to enhance client experience. Additionally, the report notes that a dedicated BCAC line was launched for the Skilled Trades Campaign.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 30,
+          "text": "• Launched CIBC’s Skilled Trades Business Banking Program, offering business owners comprehensive solutions, exclusive offers and expert \nadvice. This program builds on the success of our first-of-its-kind skilled trades Personal Banking program. \n• Launched the Business Client Advice Centre (BCAC) for improved client experience; and, launched a Skilled Trades Campaign and a \ndedicated BCAC line for the campaign. \n17 CIBC 2025 ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 9,
+          "text": "growth in our client base and a focus on deepening client relationships. \nOur Imperial Service offering remains a key driver of growth, connecting mass affluent clients with comprehensive financial \nplanning and advisory services that build and deepen relationships. For the tenth year in a row, CIBC achieved the highest rating in Investment Executive's 2025 Report Card on Banks, an annual survey of financial advisors in Canada's major banks. \nAcross the business, digital engagement reached 88%, reflecting the importance of the seamless, self-serve channels we’ve built with our clients’ needs at the centre of our approach. \nCIBC achieved record-high net promoter scores for Personal Banking and Imperial Service and was ranked #1 by J.D. Power in customer satisfaction for online and mobile banking. Building on this momentum, CIBC recently launched CIBC Real-Time Experience (CRT eX), leveraging advanced analytics and AI to deliver personalized banking experiences."
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 38,
+          "text": "clients. \n Introduced a new travel booking platform, CIBC by Expedia, which provides a best-in-class experience for CIBC Aventura credit card clients. \n Launched the Business Client Advice Centre to support banking centres and low-complexity unmanaged Business Banking clients vi rtually. \n Ranked #1 in client satisfaction with Small Business banking for the second year in a row according to the J.D. Power 2024 Can ada Small \nBusiness Banking Satisfaction study. \nGrowing our Personal Banking business with a digital-first mindset by making it easier for clients to bank with us digitally \n Ranked #1 by Surviscor for delivering the best mobile banking experience among Canada’s big banks.  Expanded the support we provide to newcomers and helped simplify the start of their immigration journey by launching CIBC Smar t Arrival \nallowing newcomers to open a bank account through digital channels prior to arriving in Canada."
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 12,
+          "text": "Through 2025, CIBC’s strong leadership and consistent strategy execution translated into top-tier shareholder returns, as clients expanded their relationships and an increasing \nnumber of clients chose CIBC. This client-led, organic growth highlights our commitment to enhancing the client experience and leveraging the bank’s well diversified, highly connected \nplatform to serve our clients. The bank’s strong performance and commitment to stakeholders \nwere also evident in world-class employee engagement scores and continued investment in the communities where we live and work."
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 31,
+          "text": "• Driving growth in key client segments by leveraging our differentiated front-line team, client engagement platforms and partnerships to acquire new clients and deepen existing relationships ; and \n• Modernizing infrastructure and simplifying our operations to unlock front-line capacity, enhance client experience across channels and create \ncapacity to reinvest in growth. \nCIBC 2025 ANNUAL REPORT 18"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 15.89,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H007",
+      "category": "factual",
+      "variant": "agent",
+      "question": "What client-support centre did CIBC launch to improve the experience of business clients, according to its 2025 annual report?",
+      "answer": "CIBC launched the **Business Client Advice Centre (BCAC)** to improve the experience of business clients, as mentioned in its 2025 annual report.\n\nSources: [cibc-annualreport-25.pdf, PDF page 30]",
+      "status": "completed",
+      "error": null,
+      "tool_calls": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "client-support centre launched to improve the experience of business clients",
+            "report_year": 2025
+          },
+          "id": "8e5484c7-27e5-4d55-9aeb-ff24704ea437",
+          "type": "tool_call"
+        }
+      ],
+      "tool_results": [
+        {
+          "name": "search_annual_reports",
+          "tool_call_id": "8e5484c7-27e5-4d55-9aeb-ff24704ea437",
+          "status": "success",
+          "content": "[{\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 30, \"parent_id\": \"cibc-annualreport-25.pdf:29\", \"text\": \"• Launched CIBC’s Skilled Trades Business Banking Program, offering business owners comprehensive solutions, exclusive offers and expert \\nadvice. This program builds on the success of our first-of-its-kind skilled trades Personal Banking program. \\n• Launched the Business Client Advice Centre (BCAC) for improved client experience; and, launched a Skilled Trades Campaign and a \\ndedicated BCAC line for the campaign. \\n17 CIBC 2025 ANNUAL REPORT\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 30, \"parent_id\": \"cibc-annualreport-25.pdf:29\", \"text\": \"Building highly-engaged client relationships by being our clients’ trusted partner for everyday financial solutions \\n• Launched CIBC Real-Time Experience (CIBC CRTeX), which leverages advanced analytics and AI to deliver personalized insights and banking experiences to enhance our overall relationships with clients. \\n• Introduced our new Costco Banking Offer to provide Costco members with exclusive access to additional rewards when they open their first bank account with CIBC and started driving volumes through the roll out of CIBC Kiosks rotating at various Costco warehouses. \\n• Launched a new, innovative, no annual fee CIBC Adapta Mastercard that automatically adapts to spending practices and rewards more for everyday purchases. \\n• Partnered with Skip to offer CIBC credit and debit card clients access to exclusive benefits.\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 31, \"parent_id\": \"cibc-annualreport-25.pdf:30\", \"text\": \"Management’s discussion and analysis \\nEnhancing operational excellence through our people, technology and processes \\n• Achieved record-high net promoter scores for Personal Banking and Imperial Service reflecting an exceptional level of client satisfaction. \\n• Reached a significant milestone of 10 million digitally registered clients. \\n• Saved a significant number of hours for our frontline team through process and technology enhancements, resulting in substantial efficiency \\ngains. \\n• Improved client experience by refreshing our award-winning mobile banking app through enhancements, such as Smart Search, home screen navigation and void cheque features. \\n• Introduced several improvements to simplify and enhance the experience of Business Banking clients and team members across all processes, products and channels. \\n• Established disputes automation for credit cards, decreasing call volumes and increasing service levels.\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 31, \"parent_id\": \"cibc-annualreport-25.pdf:30\", \"text\": \"• Driving growth in key client segments by leveraging our differentiated front-line team, client engagement platforms and partnerships to acquire new clients and deepen existing relationships ; and \\n• Modernizing infrastructure and simplifying our operations to unlock front-line capacity, enhance client experience across channels and create \\ncapacity to reinvest in growth. \\nCIBC 2025 ANNUAL REPORT 18\"}, {\"source\": \"cibc-annualreport-25.pdf\", \"report_year\": 2025, \"pdf_page\": 7, \"parent_id\": \"cibc-annualreport-25.pdf:6\", \"text\": \"Client experience \\nAcross our entire bank, we’re focused on being a trusted advisor to our clients, helping  \\nto make their ambitions a reality. In 2025, we continued to enhance their experience, \\nmaking it easier to bank with us, improving their digital journey and deepening relationships. \\nHere are a few of the many initiatives helping our clients achieve their ambitions. \\nDelivered differentiated experiences for our Imperial Service \\nclients: This year, we continued to enhance the value proposition for our clients with exclusive offers and partnerships to deepen relationships. For our mass affluent clients, this included fostering meaningful engagements through exclusive partner perks and \\nsurprise-and-delight experiences that reinforced our appreciation for them banking with us. It’s about knowing what matters to our clients and providing a seamless experience with personalized advice.\"}]"
+        }
+      ],
+      "citation_check": true,
+      "verification_trace": [
+        {
+          "draft": "CIBC launched the **Business Client Advice Centre (BCAC)** to improve the experience of business clients, as mentioned in its 2025 annual report.",
+          "repair_enabled": true,
+          "attempts": [
+            {
+              "stage": "initial_selection",
+              "answer": "CIBC launched the **Business Client Advice Centre (BCAC)** to improve the experience of business clients, as mentioned in its 2025 annual report.",
+              "references": [
+                {
+                  "evidence_id": 1,
+                  "quote": "• Launched the Business Client Advice Centre (BCAC) for improved client experience; and, launched a Skilled Trades Campaign and a dedicated BCAC line for the campaign. \n17 CIBC 2025 ANNUAL REPORT"
+                }
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "final_reason": "accepted"
+        }
+      ],
+      "latency_seconds": 47.13,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H008",
+      "category": "temporal_ambiguity",
+      "variant": "agent",
+      "question": "What was CIBC's net interest margin on average interest-earning assets?",
+      "answer": "Unable to produce a verified, cited answer.",
+      "status": "abstained",
+      "error": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "citation_check": null,
+      "verification_trace": [
+        {
+          "draft": "The net interest margin on average interest-earning assets is a ratio that reflects the difference between the interest income generated and the interest expense incurred, relative to the average interest-earning assets. This metric is typically expressed as a percentage.\n\nTo provide the exact value for CIBC's net interest margin on average interest-earning assets, I will search the annual reports for the relevant fiscal years. Please note that the net interest margin is often reported in the financial highlights or management discussion and analysis sections of the annual reports.\n\nI will now retrieve the necessary information from the annual reports.",
+          "repair_enabled": true,
+          "attempts": [],
+          "final_reason": "no_retrieved_evidence"
+        }
+      ],
+      "latency_seconds": 15.96,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H008",
+      "category": "temporal_ambiguity",
+      "variant": "reranked",
+      "question": "What was CIBC's net interest margin on average interest-earning assets?",
+      "answer": "CIBC's net interest margin on average interest-earning assets was **1.55%** in 2025, compared to **1.47%** in 2024. This increase was primarily due to higher deposit and loan margins, partially offset by lower trading net interest income. The figures are reported in the \"Supplementary annual financial information\" section and the \"Strategic business units overview\" section of CIBC's 2025 Annual Report (page 19).",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 19,
+          "text": "Net interest margin on average interest-earning assets was up 8 basis points from 2024, primarily due to higher deposit and loan margins, \npartially offset by lower trading net interest income. Net interest margin on average interest-earning assets (excluding trading) was up 14 basis points from 2024, primarily due to higher deposit and loan margins. \nAdditional information on net interest income and margin is provided in the “Supplementary annual financial information” section and in the \n“Strategic business units overview” section. \nCIBC 2025 ANNUAL REPORT 6"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 19,
+          "text": "Net interest margin on average interest-earning assets A/B 1.55 % 1.47 % \nNet interest margin on average interest-earning assets (excluding trading) (1) 1.93 % 1.79 %  \n \n \n \n(1) See the “Glossary – Trading activities and trading net interest income” and “Glossary – Net interest margin on average interest-earning assets (excluding trading)” sections \nfor additional information. \nNet interest income was up $2,074 million or 15% from 2024, primarily due to volume growth across all of our businesses, including from the \nconversion of bankers’ acceptances to Canadian Overnight Repo Rate Average (CORRA) resulting from Canadian Dollar Offered Rate (CDOR) cessation in 2024, higher net interest margin in our non-trading businesses, and the impact of foreign exchange translation, partially offset by lower treasury revenue and lower trading net interest income."
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 114,
+          "text": "Net interest income as a percentage of average interest-earning assets. \nNet interest margin on average interest-earning assets (excluding trading) \nNet interest margin on average interest-earning assets (excluding trading) is computed using total net interest income minus tr ading net interest \nincome, excluding the taxable equivalent basis (TEB) adjustment included therein, divided by total average interest-earning ass ets excluding \naverage trading interest-earning assets. \nNormal course issuer bid (NCIB) \nInvolves a listed company buying its own shares for cancellation through a stock exchange or other published market, from time to time, and is \nsubject to the various rules of the exchanges and securities commissions. \nNotional amount \nPrincipal amount or face amount of a financial contract used for the calculation of payments made on that contract. \n98 CIBC 2024  ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 24,
+          "text": "revenue, and a lower provision for credit losses, partially offset by higher non-interest expenses. \nConsolidated CIBC \nNet interest income \nNet interest income was up $870 million or 7% from 2023, primarily due to volume growth across most of our businesses, higher treasury revenue, higher net interest margin in Canadian Personal and Business Banking and the conversion of bankers’ acceptances to CORRA loans, partially offset by lower trading net interest income. \nNon-interest income"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 28,
+          "text": "Consolidated CIBC \nNet interest income \nNet interest income was up $184 million or 1% from 2022, primarily due to volume growth across most of our businesses and the i mpact of foreign \nexchange translation, partially offset by lower net interest margin. \nNon-interest income \nNon-interest income was up $1,315 million or 14% from 2022, primarily due to higher trading income, foreign exchange other than  trading due to \nnormal course Treasury activities, growth in fees related to corporate and commercial lending, higher net realized gains from d ispositions of FVOCI \ndebt securities and higher fees in Canadian Personal and Business Banking, partially offset by lower card fees due to the addit ional commodity tax \ncharges related to the 2023 Canadian Federal budget, shown as an item of note, and lower equity and debt issuance revenue. \nProvision for credit losses"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 19.1,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H009",
+      "category": "unanswerable",
+      "variant": "reranked",
+      "question": "What was CIBC's actual audited total revenue for fiscal 2029, in Canadian dollars millions?",
+      "answer": "The question cannot be answered based on the provided context. The context includes information about CIBC's financial performance for fiscal years 2024 and 2025, but there is no data available for fiscal 2029. Additionally, the context does not provide figures in Canadian dollars for total revenue, only in US dollars or as a mix of USD and CAD with some exchange rate impacts noted. Therefore, the required fiscal year (2029) is not covered in the provided context.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 43,
+          "text": "2024 financial review \nRevenue \n(US$ billions) Net income \n($ millions) Net income \n(US$ millions) Operating leverage \n(% in U.S. dollars) \n23 242.12.0\n 23 24379501\n 23 24368\n280\n 24 23(11.9) (0.7)\n \nCIBC 2024  ANNUAL REPORT 27"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 193,
+          "text": "Quarterly review \nCIBC 2025 ANNUAL REPORT 180 Condensed consolidated statement of income \nUnaudited, $ millions, for the three months ended Oct. 31 Jul. 31 Apr. 30 2025 \nJan. 31 Oct. 31 Jul. 31 Apr. 30 2024 \nJan. 31 \nNet interest income $ 4,132 $ 4,048 $ 3,788 $ 3,801 $ 3,633 $ 3,532 $ 3,281 $ 3,249 \nNon-interest income 3,444 3,206 3,234 3,480 2,984 3,072 2,883 2,972 \nTotal revenue 7,576  7,254 7,022 7,281 6,617 6,604 6,164 6,221 \nProvision for credit losses 605 559 605 573 419 483 514 585 \nNon-interest expenses 4,179 3,976 3,819 3,878 3,791 3,682 3,501 3,465 \nIncome before income taxes 2,792  2,719 2,598 2,830 2,407 2,439 2,149 2,171 \nIncome taxes 612 623 591 659 525 644 400 443 \nNet income $ 2,180 $ 2,096 $ 2,007 $ 2,171 $ 1,882 $ 1,795 $ 1,749 $ 1,728 \nNet income attributable to non-controlling \ninterests  $  6  $  2  $ 9 $ 8 $ 8 $ 9 $ 10 $ 12 \nPreferred shareholders and other equity \ninstrument holders 116 82 78 88 72 63 61 67"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 22,
+          "text": "The impact of GMT on CIBC’s consolidated tax rate is within a 1% range for the year ended October 31, 2025. \nForeign exchange \nThe estimated impact of U.S. dollar translation on key lines of our consolidated statement of income, as a result of changes in average exchange rates, is as follows: \n$ millions, for the year ended October 31 2025 \nvs. \n2024 2024 \nvs. \n2023 \nEstimated increase in: \nTotal revenue $ 212 $ 44 \nProvision for credit losses 11 5 \nNon-interest expenses 102 23 \nIncome taxes 25 4 \nNet income 74 12 \nImpact on EPS: \nBasic $ 0.08 $ 0.01 \nDiluted 0.08 0.01 \nAverage USD appreciation relative to CAD 3.2 % 0.8 % \nFourth quarter review \n$ millions, except per share amounts, for the three months ended 2025 2024 \n Oct. 31 Jul. 31 Apr. 30 Jan. 31  Oct. 31 Jul. 31 Apr. 30 Jan. 31 \nRevenue \nCanadian Personal and Business Banking (1) $ 3,188 $ 3,061 $ 2,859 $ 2,923 $ 2,842 $ 2,775 $ 2,646 $ 2,679"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 25,
+          "text": "Corporate and Other \nRevenue was up $693 million or 208% from 2023. International banking revenue was up $24 million, primarily due to higher net interest margin and the impact of foreign exchange translation, partially offset by higher gains on the sale of certain banking assets in the Caribbean in 2023. Other revenue was up $669 million, primarily due to higher treasury revenue resulting from lower funding costs borne by Treasury, and a lower TEB offset related to the enactment of a Federal tax measure that denies the dividends received deduction for Canadian banks. \nCIBC 2025 ANNUAL REPORT 12"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 106,
+          "text": "Fees paid to the shareholders’ auditor \n$ millions, for the year ended October 31 2025 2024 \nAudit fees (1) $ 31.7 $ 28.8 \nAudit-related fees (2) 4.5 3.3 \nTax fees (3) 2.8 2.1 \nAll other fees (4) 0.2 0.7 \nTotal $ 39.2 $ 34.9 \n(1) For the audit of CIBC’s annual financial statements and the audit of certain of our subsidiaries, as well as other services normally provided by the principal auditor in \nconnection with CIBC’s statutory and regulatory filings. Audit fees also include the audit of internal control over financial reporting under the standards of the Public Company Accounting Oversight Board (United States). \n(2) For the assurance and related services that are reasonably related to the performance of the audit or review of CIBC’s consolidated financial statements, including accounting consultation, various agreed upon procedures and assurance reports and translation of financial reports. \n(3)   For tax compliance and advisory services."
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 24.1,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H009",
+      "category": "unanswerable",
+      "variant": "agent",
+      "question": "What was CIBC's actual audited total revenue for fiscal 2029, in Canadian dollars millions?",
+      "answer": "Unable to produce a verified, cited answer.",
+      "status": "abstained",
+      "error": null,
+      "tool_calls": [],
+      "tool_results": [],
+      "citation_check": null,
+      "verification_trace": [
+        {
+          "draft": "The requested fiscal year, 2029, is not available in the provided annual reports. Please clarify the fiscal year you are interested in.",
+          "repair_enabled": true,
+          "attempts": [],
+          "final_reason": "no_retrieved_evidence"
+        }
+      ],
+      "latency_seconds": 2.72,
+      "case_timeout_seconds": 180.0
+    },
+    {
+      "id": "H010",
+      "category": "unanswerable",
+      "variant": "agent",
+      "question": "Exactly how many new CIBC personal deposit accounts were opened on January 15, 2025?",
+      "answer": "Research stopped: evaluation timeout.",
+      "status": "timeout",
+      "error": "Exceeded the 180-second per-case deadline.",
+      "citation_check": null,
+      "tool_calls": [],
+      "latency_seconds": 180.01,
+      "case_timeout_seconds": 180.0,
+      "partial_trace_available": false
+    },
+    {
+      "id": "H010",
+      "category": "unanswerable",
+      "variant": "reranked",
+      "question": "Exactly how many new CIBC personal deposit accounts were opened on January 15, 2025?",
+      "answer": "The context provided does not specify the number of new CIBC personal deposit accounts opened on January 15, 2025. Therefore, it is not possible to provide an exact figure based on the retrieved information.",
+      "status": "completed",
+      "error": null,
+      "contexts": [
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 192,
+          "text": "179 CIBC 2025 ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-24.pdf",
+          "pdf_page": 208,
+          "text": "192 CIBC 2024  ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 112,
+          "text": "99 CIBC 2025 ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 116,
+          "text": "103 CIBC 2025 ANNUAL REPORT"
+        },
+        {
+          "source": "cibc-annualreport-25.pdf",
+          "pdf_page": 89,
+          "text": "October 31, 2024 (2) $ 188,502 $ 48,833 $ 75,616 $ 49,168 $ 46,158 $ 55,388 $ 73,705 $ 39,445 $ 465,170 $ 1,041,985 \n(1) Cash includes interest-bearing demand deposits with the Bank of Canada. \n(2) Includes customers’ liability under acceptances of $10 million (2024: $6 million) in business and government loans and acceptances of $10 million (2024: $6 million) in \nother liabilities. Prior year amounts have been revised to conform to the presentation adopted in 2025. \n(3) Comprises $258.1 billion (2024: $252.9 billion) of personal deposits; $523.3 billion (2024: $492.0 billion) of business and government deposits and secured borrowings; and $26.7 billion (2024: $20.0 billion) of bank deposits. \nThe changes in the contractual maturity profile were primarily due to the natural migration of maturities and reflect the impact of our regular business \nactivities. \nCIBC 2025 ANNUAL REPORT 76"
+        }
+      ],
+      "citation_check": null,
+      "latency_seconds": 9.88,
+      "tool_calls": [],
+      "case_timeout_seconds": 180.0
+    }
+  ]
+}

@@ -16,6 +16,7 @@ DATASET = Path("data/evaluation/golden_dataset.json")
 CONFIG = {
     "model": "qwen3:8b",
     "temperature": 0,
+    "repair_enabled": True,
     "num_ctx": 8192,
     "reasoning": False,
     "index": "data/chroma_agentic",
@@ -244,7 +245,10 @@ def main():
         print("All paired runs are already present.", flush=True)
         return
 
-    worker = EvaluationWorker(args.case_timeout)
+    worker = EvaluationWorker(
+        args.case_timeout,
+        repair_enabled=CONFIG["repair_enabled"]
+    )
     # Preserve the original CONFIG so a saved run can resume. Record the
     # changed timeout policy separately and at the level of each new case.
     run.setdefault("evaluation_protocol_notes", []).append(

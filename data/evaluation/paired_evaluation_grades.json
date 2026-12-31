@@ -489,5 +489,6 @@
       "citation_check": null,
       "recorded_tool_calls": 0
     }
-  ]
+  ],
+  "grading_method": "AI-assisted, source-based assessment of each saved response against reference answers and retrieved evidence; not independently reviewed by the project author."
 }
