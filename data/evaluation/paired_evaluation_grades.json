@@ -109,7 +109,7 @@
       "variant": "agent",
       "correctness": 0,
       "evidence_support": "not applicable",
-      "notes": "Abstained; retrieval returned Smart Planner, not Smart Arrival.",
+      "notes": "Abstained despite retrieving the relevant Smart Arrival description in 2024 PDF p38 alongside unrelated Smart Planner material. The draft and verification trace were not saved, so the exact rejection reason is unknown.",
       "status": "abstained",
       "latency_seconds": 36.82,
       "citation_check": null,
